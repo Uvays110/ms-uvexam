@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit Test 8 — Word Test</title>
+<meta name="description" content="Unit Test 8: тренажёр слов — переводишь с русского или узбекского на английский.">
+<meta name="theme-color" content="#0b1a3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Montserrat:wght@600;700;800&family=Unbounded:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<script>
+/* Тема по времени суток: днём (7:00–19:00) светлая, вечером и ночью тёмно-синяя.
+   Если нажать кнопку темы, выбор держится до закрытия вкладки. */
+(function(){var t=null;try{t=sessionStorage.getItem("th")}catch(e){}
+if(!t){var h=new Date().getHours();t=(h>=7&&h<19)?"light":"dark"}
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff;--card:rgba(255,255,255,.82);--card-solid:#fff;--line:rgba(11,31,77,.13);
+  --t:#0b1f4d;--m:#5a6b8c;
+  --a1:#0b1f4d;--a2:#1e40af;--a3:#3b82f6;
+  --ok:#059669;--no:#dc2626;--ok-s:rgba(5,150,105,.12);--no-s:rgba(220,38,38,.1);
+  --blob1:#dbe7ff;--blob2:#c7d7fe;--blob3:#e0f2fe;
+  --shadow:0 20px 50px -22px rgba(11,31,77,.35);
+  --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
+  --accent-text:#1e40af;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a1633;--card:rgba(17,34,74,.72);--card-solid:#12224a;--line:rgba(147,197,253,.16);
+  --t:#eef4ff;--m:#9fb2d6;
+  --a1:#2563eb;--a2:#3b82f6;--a3:#60a5fa;
+  --ok:#34d399;--no:#f87171;--ok-s:rgba(52,211,153,.16);--no-s:rgba(248,113,113,.14);
+  --blob1:#1e3a8a;--blob2:#172554;--blob3:#1d4ed8;
+  --shadow:0 20px 50px -20px rgba(0,0,0,.6);
+  --accent-text:#93c5fd;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font:16px/1.55 Nunito,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);color:var(--t);min-height:100vh;min-height:100dvh;overflow-x:hidden;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+}
+.emo,.pic .emo{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;font-weight:400;line-height:1}
+h1,h2,.display{font-family:Unbounded,Nunito,sans-serif;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hidden{display:none!important}
+.mu{color:var(--m)}
+
+/* ---------- фон: плавающие пятна ---------- */
+.blobs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.7;animation:drift 22s ease-in-out infinite alternate}
+.blobs i:nth-child(1){background:var(--blob1);top:-14vmax;left:-12vmax}
+.blobs i:nth-child(2){background:var(--blob2);bottom:-18vmax;right:-14vmax;animation-delay:-7s}
+.blobs i:nth-child(3){background:var(--blob3);top:38%;left:46%;width:30vmax;height:30vmax;opacity:.35;animation-delay:-13s}
+@keyframes drift{to{transform:translate(6vmax,-5vmax) scale(1.12)}}
+
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px 56px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 .95rem Unbounded,sans-serif}
+.logo .emo{font-size:1.6rem}
+.logo span:last-child{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:1.2rem;display:grid;place-items:center}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px;
+  box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+
+/* ---------- кнопки ---------- */
+.btn{border:1px solid var(--line);background:var(--card-solid);border-radius:16px;padding:13px 20px;font-weight:700;transition:transform .12s,box-shadow .2s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.pr{border:0;color:#fff;background:var(--grad);background-size:160% 100%;box-shadow:0 12px 28px -12px var(--a2);font-size:1.05rem}
+.btn.pr:hover{filter:brightness(1.07);background-position:100% 0}
+.btn.ghost{background:transparent}
+.btn.wide{width:100%}
+
+/* ---------- старт ---------- */
+.hero{text-align:center;padding-top:8px}
+.stickers{display:flex;justify-content:center;gap:6px;margin-bottom:10px;font-size:2.3rem}
+.stickers .emo{display:inline-block;animation:bob 3s ease-in-out infinite}
+.stickers .emo:nth-child(2){animation-delay:-.6s}.stickers .emo:nth-child(3){animation-delay:-1.2s}.stickers .emo:nth-child(4){animation-delay:-1.8s}.stickers .emo:nth-child(5){animation-delay:-2.4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.hero h1{font-size:clamp(1.7rem,6.4vw,2.4rem);line-height:1.1;margin-bottom:6px}
+.hero h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-weight:700;color:var(--m);margin-bottom:16px}
+.rules{list-style:none;padding:0;display:grid;gap:8px;text-align:left;margin:18px 0}
+.rules li{display:flex;gap:12px;align-items:flex-start;background:var(--card-solid);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:.95rem}
+.rules li .emo{font-size:1.3rem;flex:none}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.chip{border-radius:18px;padding:12px 6px;text-align:center;background:var(--card-solid);border:1px solid var(--line)}
+.chip b{display:block;font:800 1.35rem Unbounded,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip span{font-size:.82rem;color:var(--m);font-weight:700}
+label{display:block;font-weight:800;font-size:.88rem;margin:14px 0 6px;text-align:left}
+input[type=text]{width:100%;border:2px solid var(--line);background:var(--card-solid);border-radius:16px;padding:13px 16px;transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 18%,transparent)}
+
+/* ---------- тест ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;position:sticky;top:0;padding:8px 0;z-index:4}
+.pill{font-weight:800;font-variant-numeric:tabular-nums;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pill.low{color:var(--no);border-color:var(--no);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.streak{opacity:.35;transition:opacity .3s,transform .3s}
+.streak.on{opacity:1}
+.streak.pop{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.3) rotate(-6deg)}}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .4s cubic-bezier(.3,1.4,.6,1)}
+
+.qcard{text-align:center;position:relative;overflow:hidden}
+.qcard.in{animation:cardIn .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes cardIn{from{opacity:0;transform:translateX(40px) rotate(2deg) scale(.96)}}
+.pic{width:148px;height:148px;margin:0 auto 10px;border-radius:40px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--a3) 35%,transparent),transparent 60%),radial-gradient(circle at 75% 80%,color-mix(in srgb,var(--a2) 35%,transparent),transparent 60%),color-mix(in srgb,var(--a1) 14%,var(--card-solid));
+  border:1px solid var(--line)}
+.pic .emo{font-size:92px;animation:bob 3.2s ease-in-out infinite}
+.pic img{width:112px;height:112px;object-fit:contain}
+.pic.flag .emo{animation:wave 2.6s ease-in-out infinite;transform-origin:20% 80%}
+@keyframes wave{0%,100%{transform:rotate(-5deg) skewY(-2deg)}50%{transform:rotate(5deg) skewY(2deg)}}
+.ru{font:800 clamp(1.5rem,6vw,2rem)/1.2 Unbounded,sans-serif;margin:8px 0 6px}
+.uz{font-family:Montserrat,Nunito,sans-serif;font-size:1.25rem;font-weight:700;color:var(--accent-text);margin-bottom:8px}
+#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s}
+#bg3d.on{opacity:1}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--a3) 16%,transparent);color:var(--accent-text)}
+.tag:empty{visibility:hidden}
+#ans{font-size:1.45rem;text-align:center;font-weight:700;margin-top:18px;letter-spacing:.02em}
+#ans.bad{border-color:var(--no);background:var(--no-s);animation:sh .4s}
+#ans.good{border-color:var(--ok);background:var(--ok-s)}
+@keyframes sh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.qcard.fx-good{box-shadow:0 0 0 3px var(--ok),var(--shadow)}
+.qcard.fx-bad{box-shadow:0 0 0 3px var(--no),var(--shadow)}
+.fb{min-height:1.6em;margin-top:10px;font-weight:800}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--no)}
+.nav{margin-top:12px}
+.endrow{margin-top:14px;text-align:center}
+
+/* ---------- результат ---------- */
+.res-head{text-align:center}
+.ring{--p:0;width:170px;height:170px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--a2) calc(var(--p)*1%),var(--line) 0)}
+.ring>div{width:136px;height:136px;border-radius:50%;background:var(--card-solid);display:grid;place-items:center;align-content:center}
+.ring .emo{font-size:2.4rem}
+.score{font:800 1.6rem Unbounded,sans-serif}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.kp div{border-radius:18px;padding:10px;text-align:center;background:var(--card-solid);border:1px solid var(--line);font-weight:700;font-size:.85rem;color:var(--m)}
+.kp b{display:block;font:800 1.4rem Unbounded,sans-serif;color:var(--t)}
+.kp .c b{color:var(--ok)}.kp .w b{color:var(--no)}
+.fl{display:flex;gap:8px;margin:14px 0 4px}
+.fl .btn{flex:1;padding:10px}
+.fl .btn.on{background:var(--grad);color:#fff;border-color:transparent}
+.rv{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-top:10px;background:var(--card-solid)}
+.rv .emo{font-size:1.9rem;flex:none;width:2.4rem;text-align:center}
+.rv .w1{flex:1;min-width:0}
+.rv .w2{text-align:right;flex:none;max-width:45%;overflow-wrap:anywhere}
+.rv small{display:block;color:var(--m);font-family:Montserrat,Nunito,sans-serif;font-weight:600}
+.rv.ok{border-left:6px solid var(--ok)}.rv.no{border-left:6px solid var(--no)}
+.g{color:var(--ok);font-weight:800}.r{color:var(--no);font-weight:700;text-decoration:line-through}
+
+.modal{position:fixed;inset:0;background:rgba(15,10,31,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal .card{max-width:400px;width:100%;background:var(--card-solid);animation:cardIn .3s}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+@media (max-width:700px){
+  /* на телефоне карточки прозрачнее, чтобы 3D-фигуры просвечивали */
+  .card{backdrop-filter:blur(5px) saturate(1.2);-webkit-backdrop-filter:blur(5px) saturate(1.2);background:color-mix(in srgb,var(--card-solid) 62%,transparent)}
+}
+@media (max-width:420px){
+  .card{padding:18px;border-radius:24px}
+  .pic{width:128px;height:128px;border-radius:34px}
+  .pic .emo{font-size:78px}.pic img{width:96px;height:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- Unit Test 8 ---------- */
+.hd-r{display:flex;align-items:center;gap:8px}
+.lang{display:inline-flex;padding:3px;border-radius:14px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lang button{border:0;background:transparent;font-weight:800;font-size:.9rem;min-width:44px;height:36px;border-radius:11px;color:var(--m);letter-spacing:.04em}
+.lang button.on{background:var(--grad);color:#fff;box-shadow:0 6px 16px -8px var(--a2)}
+.hero-3d{width:132px;height:132px;margin:0 auto 6px}
+.hero-3d canvas,.pic canvas{width:100%!important;height:100%!important;display:block}
+.pic svg.flat,.hero-3d svg.flat{width:62%;height:62%;color:var(--accent-text)}
+.hero-3d svg.flat{display:block;margin:auto}
+/* перевод: один и тот же стиль для русского и узбекского */
+.tr{font-family:Montserrat,Nunito,sans-serif;font-weight:800;font-size:clamp(1.35rem,5.6vw,1.75rem);line-height:1.25;letter-spacing:0;color:var(--t);margin:10px 0 8px;overflow-wrap:anywhere;hyphens:none;text-align:center}
+.speak{border:1px solid var(--line);background:var(--card-solid);color:var(--accent-text);border-radius:12px;width:40px;height:36px;margin-left:8px;padding:0;vertical-align:middle;display:inline-grid;place-items:center;transition:transform .15s;flex:none}
+.speak svg{width:20px;height:20px}
+.rv .speak svg{width:17px;height:17px}
+html{overflow-x:hidden}.wrap{overflow-x:clip}
+.speak.on{transform:scale(1.12);border-color:var(--a3)}
+.fb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px}
+.fb .en{font-family:Montserrat,Nunito,sans-serif;font-weight:800;color:var(--t);font-size:1.15rem}
+.fb.bad .fb-l{color:var(--no)}
+#ans[readonly]{opacity:.85}
+.repeat-badge{text-align:center;font-weight:800;font-size:.85rem;color:var(--accent-text);margin:-6px 0 10px}
+.pct{font-weight:800;color:var(--m);font-size:.95rem}
+.res-actions{display:grid;gap:10px;margin-top:18px}
+.rv .ico{flex:none;width:2.4rem;height:2.2rem;display:grid;place-items:center;color:var(--accent-text)}
+.rv .ico svg{width:100%;height:100%}
+.rv .w1 b{font-family:Montserrat,Nunito,sans-serif;font-weight:700}
+.rv .w2{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.rv .g{display:inline-flex;align-items:center}
+.rv .speak{width:34px;height:30px;margin-left:6px;font-size:.85rem}
+.credit{margin-top:14px;font-size:.72rem;color:var(--m);text-align:center}
+.credit a{color:inherit}
+@media (max-width:420px){.lang button{min-width:40px}.hero-3d{width:112px;height:112px}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="hd">
+    <div class="logo"><span class="emo">🧠</span><span>Word Test</span></div>
+    <div class="hd-r">
+      <div class="lang" id="lang" role="group" aria-label="Язык / Til">
+        <button type="button" data-l="ru">RU</button><button type="button" data-l="uz">UZ</button>
+      </div>
+      <button class="icon-btn emo" id="th" data-i18n-aria="theme"></button>
+    </div>
+  </div>
+
+  <!-- СТАРТ -->
+  <section id="start">
+    <div class="card hero">
+      <div class="hero-3d" id="heroPic" aria-hidden="true"></div>
+      <h1>Unit <b>Test 8</b></h1>
+      <div class="sub" data-i18n="sub"></div>
+      <div class="chips">
+        <div class="chip"><b id="cWords"></b><span data-i18n="words"></span></div>
+        <div class="chip"><b id="cTime"></b><span data-i18n="time"></span></div>
+        <div class="chip"><b>1</b><span data-i18n="pts"></span></div>
+      </div>
+      <ul class="rules">
+        <li><span class="emo">👀</span><span data-i18n-html="r1"></span></li>
+        <li><span class="emo">➡️</span><span data-i18n="r2"></span></li>
+        <li><span class="emo">🔊</span><span data-i18n="r3"></span></li>
+        <li><span class="emo">📊</span><span data-i18n="r4"></span></li>
+      </ul>
+      <label for="nm" data-i18n="nameLabel"></label>
+      <input type="text" id="nm" autocomplete="off" maxlength="40" data-i18n-ph="namePh">
+      <button class="btn pr wide" id="go" style="margin-top:18px"><span data-i18n="start"></span> 🚀</button>
+      <p class="credit">3D icons: <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome Free</a> (CC BY 4.0)</p>
+    </div>
+  </section>
+
+  <!-- ТЕСТ -->
+  <section id="quiz" class="hidden">
+    <div class="top">
+      <span class="pill" id="cnt"></span>
+      <span class="pill streak" id="stk"><span class="emo">🔥</span><span id="stkN">0</span></span>
+      <span class="pill" id="tm"></span>
+    </div>
+    <div class="bar"><i id="pb"></i></div>
+    <div class="repeat-badge hidden" id="rpB" data-i18n="repeatMode"></div>
+    <div class="card qcard" id="qc">
+      <div class="pic" id="pic"></div>
+      <div class="tr" id="tr"></div>
+      <span class="tag" id="hn"></span>
+      <input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" data-i18n-ph="ansPh">
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="nav"><button class="btn pr wide" id="next"></button></div>
+    </div>
+    <div class="endrow"><button class="btn ghost" id="fin" data-i18n="finEarly"></button></div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <section id="res" class="hidden">
+    <div class="card">
+      <div class="res-head">
+        <h2 id="rt"></h2>
+        <div class="ring" id="ring"><div><span class="emo" id="rEmo"></span><div class="score" id="sc"></div><div class="pct" id="pct"></div></div></div>
+        <div class="mu" id="rl"></div>
+      </div>
+      <div class="kp">
+        <div class="c"><b id="kc"></b><span data-i18n="kCorrect"></span></div>
+        <div class="w"><b id="kw"></b><span data-i18n="kWrong"></span></div>
+        <div><b id="ku"></b><span data-i18n="kEmpty"></span></div>
+      </div>
+      <div class="fl" id="fl"><button class="btn" data-f="all" data-i18n="fAll"></button><button class="btn" data-f="no" data-i18n="fNo"></button></div>
+      <div id="rv"></div>
+      <div class="res-actions">
+        <button class="btn pr wide" id="rep"></button>
+        <button class="btn wide" id="again"><span data-i18n="again"></span> 🔁</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal hidden" id="md" role="dialog" aria-modal="true" aria-labelledby="mdT">
+  <div class="card">
+    <h2 id="mdT" style="font-size:1.25rem" data-i18n="mTitle"></h2>
+    <p id="mt" class="mu" style="margin-top:8px"></p>
+    <div class="row"><button class="btn" id="mc" data-i18n="mCont"></button><button class="btn pr" id="mo" data-i18n="mEnd"></button></div>
+  </div>
+</div>
+
+<!-- Three.js (тот же, что у фона) + загрузчик SVG для объёмных иконок -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/SVGLoader.js"></script>
+<script src="js/icons.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},root=document.documentElement;
+
+/* ================= СЛОВАРЬ: Unit Test 8 (57 слов) =================
+   en  — английское слово, как в учебнике (показывается в результатах)
+   acc — какие ответы засчитываются (регистр не важен)
+   ic  — 3D-иконка (имя из js/icons.js) или число для порядковых
+   cat — main / ord / month */
+var W=[
+ {en:"Accident",ru:"несчастный случай, авария",uz:"baxtsiz hodisa",ic:"car-burst"},
+ {en:"Actress",ru:"актриса",uz:"aktrisa",ic:"masks-theater"},
+ {en:"Adventure",ru:"приключение",uz:"sarguzasht",ic:"person-hiking"},
+ {en:"Article",ru:"статья",uz:"maqola",ic:"newspaper"},
+ {en:"Astronaut",ru:"астронавт",uz:"astronavt",ic:"user-astronaut"},
+ {en:"Birthday",ru:"день рождения",uz:"tavallud kun",ic:"cake-candles"},
+ {en:"Boss",ru:"начальник",uz:"xo‘jayin, rahbar",ic:"user-tie"},
+ {en:"Carpenter",ru:"плотник",uz:"duradgor",ic:"hammer"},
+ {en:"Century",ru:"век",uz:"asr",ic:"hourglass-half"},
+ {en:"Characters",ru:"герои (рассказа)",uz:"(ertak, voqea) qahramonlar",ic:"people-group",h:"pl"},
+ {en:"Collect",ru:"собирать",uz:"to‘plamoq",ic:"box-archive"},
+ {en:"Die",ru:"умирать",uz:"o‘lmoq, vafot etmoq",ic:"heart-crack"},
+ {en:"Document",ru:"документ",uz:"hujjat",ic:"file-lines"},
+ {en:"Dream",ru:"сон, мечта",uz:"tush, orzu",ic:"cloud-moon"},
+ {en:"Foundation",ru:"основа",uz:"asos, fond",ic:"building-columns"},
+ {en:"Glider",ru:"планер",uz:"planyor, glayder",ic:"plane"},
+ {en:"Grow up",ru:"расти, вырасти",uz:"ulg‘aymoq",ic:"seedling"},
+ {en:"Horse",ru:"лошадь",uz:"ot (hayvon)",ic:"horse"},
+ {en:"Last (year)",ru:"в прошлом году",uz:"o‘tgan (yili)",ic:"calendar-minus",acc:["last","last year"],say:"last year"},
+ {en:"Leader",ru:"лидер",uz:"sardor, lider",ic:"flag"},
+ {en:"Party",ru:"вечеринка",uz:"bazm",ic:"champagne-glasses"},
+ {en:"Real (adj)",ru:"действительный",uz:"haqiqiy",ic:"circle-check",acc:["real"],say:"real",h:"adj"},
+ {en:"Return",ru:"возвращаться",uz:"qaytmoq, qaytarmoq",ic:"rotate-left"},
+ {en:"Scientist",ru:"учёный",uz:"olim",ic:"microscope"},
+ {en:"Storyteller",ru:"рассказчик",uz:"hikoyachi",ic:"book-open-reader"},
+ {en:"Tale",ru:"сказка",uz:"ertak",ic:"dragon"},
+ {en:"Was/were born",ru:"родился",uz:"tug‘ilgan",ic:"baby",acc:["was born","were born","was/were born","was / were born"],say:"was born, were born"},
+ {en:"Yesterday",ru:"вчера",uz:"kecha",ic:"clock-rotate-left"},
+
+ {en:"First",ru:"первый",uz:"birinchi",ic:1,cat:"ord"},
+ {en:"Second",ru:"второй",uz:"ikkinchi",ic:2,cat:"ord"},
+ {en:"Third",ru:"третий",uz:"uchinchi",ic:3,cat:"ord"},
+ {en:"Fourth",ru:"четвёртый",uz:"to‘rtinchi",ic:4,cat:"ord"},
+ {en:"Fifth",ru:"пятый",uz:"beshinchi",ic:5,cat:"ord"},
+ {en:"Sixth",ru:"шестой",uz:"oltinchi",ic:6,cat:"ord"},
+ {en:"Seventh",ru:"седьмой",uz:"yettinchi",ic:7,cat:"ord"},
+ {en:"Eighth",ru:"восьмой",uz:"sakkizinchi",ic:8,cat:"ord"},
+ {en:"Ninth",ru:"девятый",uz:"to‘qqizinchi",ic:9,cat:"ord"},
+ {en:"Tenth",ru:"десятый",uz:"o‘ninchi",ic:10,cat:"ord"},
+ {en:"Eleventh",ru:"одиннадцатый",uz:"o‘n birinchi",ic:11,cat:"ord"},
+ {en:"Twelfth",ru:"двенадцатый",uz:"o‘n ikkinchi",ic:12,cat:"ord"},
+ {en:"Twentieth",ru:"двадцатый",uz:"yigirmanchi",ic:20,cat:"ord"},
+ {en:"Twenty-first",ru:"двадцать первый",uz:"yigirma birinchi",ic:21,cat:"ord"},
+ {en:"Thirtieth",ru:"тридцатый",uz:"o‘ttizinchi",ic:30,cat:"ord"},
+ {en:"Twenty-third",ru:"двадцать третий",uz:"yigirma uchinchi",ic:23,cat:"ord"},
+ {en:"Thirty-first",ru:"тридцать первый",uz:"o‘ttiz birinchi",ic:31,cat:"ord"},
+
+ {en:"January",ru:"Январь",uz:"Yanvar",ic:"snowflake",cat:"month"},
+ {en:"February",ru:"Февраль",uz:"Fevral",ic:"heart",cat:"month"},
+ {en:"March",ru:"Март",uz:"Mart",ic:"spa",cat:"month"},
+ {en:"April",ru:"Апрель",uz:"Aprel",ic:"umbrella",cat:"month"},
+ {en:"May",ru:"Май",uz:"May",ic:"tree",cat:"month"},
+ {en:"June",ru:"Июнь",uz:"Iyun",ic:"sun",cat:"month"},
+ {en:"July",ru:"Июль",uz:"Iyul",ic:"umbrella-beach",cat:"month"},
+ {en:"August",ru:"Август",uz:"Avgust",ic:"water",cat:"month"},
+ {en:"October",ru:"Октябрь",uz:"Oktyabr",ic:"leaf",cat:"month"},
+ {en:"September",ru:"Сентябрь",uz:"Sentabr",ic:"school",cat:"month"},
+ {en:"November",ru:"Ноябрь",uz:"Noyabr",ic:"cloud-rain",cat:"month"},
+ {en:"December",ru:"Декабрь",uz:"Dekabr",ic:"snowman",cat:"month"}
+];
+W.forEach(function(w,i){w.id=i;w.cat=w.cat||"main";w.acc=(w.acc||[w.en]);w.say=w.say||w.en});
+
+/* ================= ИНТЕРФЕЙС RU / UZ ================= */
+var I18N={
+ ru:{sub:"Подготовка перед тестом",words:"слов",time:"время",pts:"балл за слово",
+  r1:"Видишь 3D-картинку и перевод слова, а пишешь его <b>по-английски</b> без ошибок.",
+  r2:"Слова идут по одному, вернуться назад нельзя.",
+  r3:"После ответа можно послушать, как слово произносится по-английски.",
+  r4:"В конце: баллы, процент, разбор ошибок и повтор неправильных слов.",
+  nameLabel:"Твоё имя (по желанию)",namePh:"Например, Азиз",start:"Начать тест",
+  ansPh:"Пиши по-английски…",next:"Далее →",finish:"Завершить 🏁",finEarly:"Завершить досрочно",
+  praise:["Отлично!","Супер!","Есть!","Верно!","Так держать!","Молодец!"],
+  wrong:"Не совсем. Правильно:",empty:"Пропущено. Правильно:",
+  mTitle:"Завершить тест?",mLeft:"Слов впереди: {n}. Они будут засчитаны как пустые.",mNone:"Все слова пройдены.",mCont:"Продолжить",mEnd:"Завершить",
+  resT:"Твой результат",resN:"Результат: {name}",score:"баллов",
+  kCorrect:"верно",kWrong:"с ошибкой",kEmpty:"без ответа",
+  tUsed:"время",tOut:"время вышло ⏰",best:"лучшая серия",
+  fAll:"Все",fNo:"Ошибки",noErr:"Ошибок нет, отличный результат! 🎉",noAns:"нет ответа",
+  rep:"Повторить ошибки ({n})",again:"Пройти весь тест заново",repeatMode:"Повтор ошибок",
+  cat_ord:"порядковое числительное",cat_month:"месяц",h_pl:"мн. число",h_adj:"прилагательное",
+  listen:"Прослушать",theme:"Сменить тему"},
+ uz:{sub:"Testga tayyorgarlik",words:"so‘z",time:"vaqt",pts:"har so‘z uchun ball",
+  r1:"3D rasm va so‘z tarjimasini ko‘rasiz, so‘zni esa <b>inglizcha</b> xatosiz yozasiz.",
+  r2:"So‘zlar birma-bir beriladi, orqaga qaytib bo‘lmaydi.",
+  r3:"Javobdan keyin so‘zning inglizcha talaffuzini tinglashingiz mumkin.",
+  r4:"Oxirida: ball, foiz, xatolar tahlili va xato so‘zlarni takrorlash.",
+  nameLabel:"Ismingiz (ixtiyoriy)",namePh:"Masalan, Aziz",start:"Testni boshlash",
+  ansPh:"Inglizcha yozing…",next:"Keyingi →",finish:"Yakunlash 🏁",finEarly:"Testni muddatidan oldin yakunlash",
+  praise:["Ajoyib!","Zo‘r!","To‘g‘ri!","Barakalla!","Qoyil!","Shunday davom eting!"],
+  wrong:"Noto‘g‘ri. To‘g‘ri javob:",empty:"O‘tkazib yuborildi. To‘g‘ri javob:",
+  mTitle:"Testni yakunlaysizmi?",mLeft:"Oldinda {n} ta so‘z bor. Ular javobsiz deb hisoblanadi.",mNone:"Barcha so‘zlar o‘tildi.",mCont:"Davom etish",mEnd:"Yakunlash",
+  resT:"Sizning natijangiz",resN:"Natija: {name}",score:"ball",
+  kCorrect:"to‘g‘ri",kWrong:"xato",kEmpty:"javobsiz",
+  tUsed:"vaqt",tOut:"vaqt tugadi ⏰",best:"eng uzun seriya",
+  fAll:"Hammasi",fNo:"Xatolar",noErr:"Xato yo‘q, a’lo natija! 🎉",noAns:"javob yo‘q",
+  rep:"Xatolarni takrorlash ({n})",again:"Butun testni qayta topshirish",repeatMode:"Xatolarni takrorlash",
+  cat_ord:"tartib son",cat_month:"oy",h_pl:"ko‘plik",h_adj:"sifat",
+  listen:"Tinglash",theme:"Mavzuni almashtirish"}
+};
+var L="ru";
+try{var sl=localStorage.getItem("lang");if(sl==="ru"||sl==="uz")L=sl}catch(e){}
+function t(k,v){var s=I18N[L][k];if(v)for(var x in v)s=s.replace("{"+x+"}",v[x]);return s}
+function tr(w){return w[L]}
+function hint(w){if(w.cat!=="main")return t("cat_"+w.cat);return w.h?t("h_"+w.h):""}
+function applyLang(){
+  root.lang=L;
+  [].forEach.call(document.querySelectorAll("[data-i18n]"),function(e){e.textContent=t(e.dataset.i18n)});
+  [].forEach.call(document.querySelectorAll("[data-i18n-html]"),function(e){e.innerHTML=t(e.dataset.i18nHtml)});
+  [].forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(e){e.placeholder=t(e.dataset.i18nPh)});
+  [].forEach.call(document.querySelectorAll("[data-i18n-aria]"),function(e){e.setAttribute("aria-label",t(e.dataset.i18nAria))});
+  [].forEach.call($("lang").children,function(b){var on=b.dataset.l===L;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  // экран, который сейчас открыт, перерисовываем на новом языке
+  if(S.ws&&!$("quiz").classList.contains("hidden"))drawText();
+  if(S.done&&!$("res").classList.contains("hidden"))renderResults(S.filter||"all");
+}
+$("lang").onclick=function(e){var b=e.target.closest("[data-l]");if(!b||b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem("lang",L)}catch(x){}applyLang()};
+
+/* ================= ТЕМА ================= */
+function dark(){return root.getAttribute("data-theme")==="dark"}
+function icon(){$("th").textContent=dark()?"☀️":"🌙"}
+icon();
+$("th").onclick=function(){var n=dark()?"light":"dark";root.setAttribute("data-theme",n);try{sessionStorage.setItem("th",n)}catch(e){}icon()};
+
+/* ================= ПРОИЗНОШЕНИЕ (Web Speech API: Safari/iPhone, Chrome, Android) ================= */
+var synth=window.speechSynthesis,voice=null;
+function pickVoice(){
+  if(!synth)return;var vs=synth.getVoices()||[];
+  var pref=["en-US","en-GB","en-AU","en"];
+  for(var i=0;i<pref.length&&!voice;i++)for(var j=0;j<vs.length;j++)if(vs[j].lang&&vs[j].lang.replace("_","-").indexOf(pref[i])===0){voice=vs[j];break}
+}
+if(synth){pickVoice();if(typeof synth.addEventListener==="function")synth.addEventListener("voiceschanged",pickVoice);else synth.onvoiceschanged=pickVoice}
+function speak(text,btn){
+  if(!synth||!window.SpeechSynthesisUtterance)return;
+  try{
+    synth.cancel();
+    var u=new SpeechSynthesisUtterance(text);u.lang=voice?voice.lang:"en-US";if(voice)u.voice=voice;u.rate=.85;
+    if(btn){btn.classList.add("on");u.onend=u.onerror=function(){btn.classList.remove("on")}}
+    synth.speak(u);
+  }catch(e){}
+}
+function speakBtn(w){return '<button type="button" class="speak" data-say="'+w.id+'" aria-label="'+esc(t("listen"))+': '+esc(w.say)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>'}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b){e.preventDefault();speak(W[+b.dataset.say].say,b)}});
+
+/* ================= 3D-ИКОНКИ СЛОВ (Three.js) ================= */
+var Pic=(function(){
+  var ok=!!(window.THREE&&THREE.SVGLoader&&window.ICONS),R,scene,cam,holder,cur=null,t0=0,running=false,cache={},mats,el,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function flatSVG(ic){ // запасной вариант без WebGL
+    if(!window.ICONS)return "";var parts=typeof ic==="number"?String(ic).split(""):[ic],x=0,s="";
+    parts.forEach(function(p){var d=ICONS[p];if(!d)return;s+='<path transform="translate('+x+',0)" d="'+d[2]+'"/>';x+=d[0]+(typeof ic==="number"?40:0)});
+    return '<svg class="flat" viewBox="0 0 '+x+' 512" fill="currentColor" aria-hidden="true">'+s+'</svg>';
+  }
+  function colors(){return dark()?{face:0x60a5fa,side:0x1d4ed8}:{face:0x1e40af,side:0x0b1f4d}}
+  function init(){
+    if(R)return true;
+    try{
+      var c=document.createElement("canvas");
+      R=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true,powerPreference:"low-power"});
+      R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+      scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,0,7.2);
+      scene.add(new THREE.HemisphereLight(0xdbeafe,0x0b1f4d,.85));
+      var k=new THREE.DirectionalLight(0xffffff,1.05);k.position.set(3,4,6);scene.add(k);
+      var r=new THREE.DirectionalLight(0x93c5fd,.6);r.position.set(-5,-2,-3);scene.add(r);
+      var col=colors();
+      mats=[new THREE.MeshStandardMaterial({color:col.face,metalness:.35,roughness:.28}),
+            new THREE.MeshStandardMaterial({color:col.side,metalness:.5,roughness:.35})];
+      holder=new THREE.Group();scene.add(holder);
+      new MutationObserver(function(){var c2=colors();mats[0].color.setHex(c2.face);mats[1].color.setHex(c2.side);if(!running&&R)R.render(scene,cam)}).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+      document.addEventListener("visibilitychange",function(){if(!document.hidden&&cur&&!running&&!reduce){running=true;requestAnimationFrame(loop)}});
+      return true;
+    }catch(e){ok=false;return false}
+  }
+  function glyph(name){
+    if(cache["g:"+name])return cache["g:"+name];
+    var d=ICONS[name],data=new THREE.SVGLoader().parse('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+d[0]+' '+d[1]+'"><path d="'+d[2]+'"/></svg>');
+    var shapes=[];data.paths.forEach(function(p){shapes=shapes.concat(THREE.SVGLoader.createShapes(p))});
+    var g=new THREE.ExtrudeGeometry(shapes,{depth:70,bevelEnabled:true,bevelThickness:10,bevelSize:7,bevelSegments:3,curveSegments:10});
+    g.scale(1,-1,1);g.computeVertexNormals();
+    return cache["g:"+name]={geo:g,w:d[0],h:d[1]};
+  }
+  function build(ic){
+    var key=String(ic);if(cache[key])return cache[key];
+    var grp=new THREE.Group(),parts=typeof ic==="number"?String(ic).split(""):[ic],x=0,gap=typeof ic==="number"?40:0;
+    parts.forEach(function(p){var gl=glyph(p),m=new THREE.Mesh(gl.geo,mats);m.position.x=x;grp.add(m);x+=gl.w+gap});
+    var box=new THREE.Box3().setFromObject(grp),size=new THREE.Vector3(),ctr=new THREE.Vector3();box.getSize(size);box.getCenter(ctr);
+    grp.children.forEach(function(m){m.position.sub(ctr)});
+    var s=2.7/Math.max(size.x,size.y);var outer=new THREE.Group();outer.add(grp);outer.scale.setScalar(s);
+    return cache[key]=outer;
+  }
+  function loop(t){
+    if(!cur||document.hidden||!el||!el.isConnected||el.offsetParent===null){running=false;return}
+    requestAnimationFrame(loop);
+    var k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);
+    cur.rotation.y=(1-e)*-Math.PI*1.2+Math.sin(t/1400)*.45;
+    cur.rotation.x=Math.sin(t/1900)*.12;
+    cur.position.y=Math.sin(t/1100)*.08;
+    var sc=.55+.45*e;holder.scale.setScalar(sc);
+    R.render(scene,cam);
+  }
+  function show(target,ic,label){
+    el=target;target.setAttribute("role","img");target.setAttribute("aria-label",label||"");
+    if(!ok||!init()){target.innerHTML=flatSVG(ic);return}
+    try{
+      if(R.domElement.parentNode!==target){target.innerHTML="";target.appendChild(R.domElement)}
+      var w=target.clientWidth||140,h=target.clientHeight||140;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+      if(cur)holder.remove(cur);cur=build(ic);holder.add(cur);
+      t0=performance.now();
+      if(reduce){cur.rotation.set(-.1,.35,0);holder.scale.setScalar(1);R.render(scene,cam);return}
+      if(!running){running=true;requestAnimationFrame(loop)}
+    }catch(e){ok=false;target.innerHTML=flatSVG(ic)}
+  }
+  return {show:show,flat:flatSVG};
+})();
+
+/* ================= УТИЛИТЫ ================= */
+var S={};
+function show(id){["start","quiz","res"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)});window.scrollTo(0,0)}
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function norm(s){return String(s).trim().replace(/[‐-―−]/g,"-").replace(/[’‘`´]/g,"'").replace(/\s*\/\s*/g,"/").replace(/\s+/g," ").toLowerCase()}
+function isRight(w,a){var n=norm(a);return !!n&&w.acc.some(function(x){return norm(x)===n})}
+function timeFor(n){return Math.max(60,Math.round(n*17.6/60)*60)} // ≈17,6 с на слово, как раньше
+$("cWords").textContent=W.length;$("cTime").textContent=fmt(timeFor(W.length));
+
+/* Вибрация при ошибке: Android — Vibration API, iPhone (iOS 18+) — системный переключатель */
+var canVibrate=typeof navigator.vibrate==="function";
+function tapIOS(){try{var l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);l.style.display="none";l.setAttribute("aria-hidden","true");document.body.appendChild(l);l.click();document.body.removeChild(l)}catch(e){}}
+function buzz(){try{if(canVibrate&&navigator.vibrate([220,90,220]))return}catch(e){}tapIOS();setTimeout(tapIOS,120);setTimeout(tapIOS,240)}
+
+/* ================= ТЕСТ ================= */
+function begin(list,repeat){
+  clearInterval(S.id);
+  var ws=shuffle(list).map(function(w){return{w:w,a:"",st:""}});
+  S={i:0,T:timeFor(ws.length),done:false,busy:false,wait:false,streak:0,best:0,repeat:!!repeat,
+     name:($("nm").value||"").trim(),ws:ws,filter:"all"};
+  S.left=S.T;
+  $("rpB").classList.toggle("hidden",!S.repeat);
+  show("quiz");draw();tick();
+  S.id=setInterval(function(){S.left--;tick();if(S.left<=0)finish(true)},1000);
+}
+function tick(){$("tm").textContent="⏱ "+fmt(S.left);$("tm").classList.toggle("low",S.left<=Math.min(120,S.T/4))}
+function setStreak(){
+  $("stkN").textContent=S.streak;var el=$("stk");el.classList.toggle("on",S.streak>=2);
+  if(S.streak>=2){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+}
+function drawText(){
+  var it=S.ws[S.i],w=it.w,n=S.ws.length;
+  $("cnt").textContent=(S.i+1)+" / "+n;
+  $("tr").textContent=tr(w);$("hn").textContent=hint(w);
+  $("next").textContent=S.wait||S.i<n-1?t("next"):t("finish");
+  if(S.wait)feedback(it);
+}
+function draw(){
+  var it=S.ws[S.i],n=S.ws.length,qc=$("qc");
+  S.wait=false;
+  drawText();
+  Pic.show($("pic"),it.w.ic,tr(it.w));
+  $("ans").value="";$("ans").className="";$("ans").readOnly=false;$("fb").innerHTML="";$("fb").className="fb";
+  qc.classList.remove("in","fx-good","fx-bad");void qc.offsetWidth;qc.classList.add("in");
+  $("pb").style.width=(S.i/n*100)+"%";
+  $("ans").focus();
+}
+function feedback(it){
+  var fb=$("fb"),w=it.w;
+  if(it.st==="ok"){fb.className="fb good";fb.innerHTML=esc(S.praise)+' <span class="en">'+esc(w.en)+'</span>'+speakBtn(w);return}
+  fb.className="fb bad";
+  fb.innerHTML='<span class="fb-l">'+esc(t(it.a?"wrong":"empty"))+'</span> <span class="en">'+esc(w.en)+'</span>'+speakBtn(w);
+}
+function next(){
+  if(S.done)return;S.busy=false;S.wait=false;
+  if(S.i>=S.ws.length-1)finish(false);else{S.i++;draw()}
+}
+function submit(){
+  if(S.done)return;
+  if(S.wait){next();return}
+  if(S.busy)return;
+  var it=S.ws[S.i],a=$("ans").value.trim().replace(/\s+/g," ");
+  it.a=a;var ok=isRight(it.w,a);
+  it.st=!a?"un":ok?"ok":"no";
+  S.busy=true;var qc=$("qc");
+  if(ok){
+    S.streak++;S.best=Math.max(S.best,S.streak);setStreak();
+    var P=I18N[L].praise;S.praise=P[Math.floor(Math.random()*P.length)]+(S.streak>=3?" 🔥×"+S.streak:"");
+    $("ans").className="good";qc.classList.add("fx-good");feedback(it);burst(true);
+    setTimeout(next,650);
+  }else{
+    S.streak=0;setStreak();
+    $("ans").className="";void $("ans").offsetWidth;$("ans").className="bad";$("ans").readOnly=true;qc.classList.add("fx-bad");
+    buzz();burst(false);
+    // при ошибке показываем правильное слово с 🔊 и ждём «Далее»
+    S.wait=true;S.busy=false;drawText();
+  }
+}
+function ask(){var u=S.ws.filter(function(x){return !x.st}).length;$("mt").textContent=u?t("mLeft",{n:u}):t("mNone");$("md").classList.remove("hidden")}
+function finish(auto){
+  if(S.done)return;S.done=true;S.auto=auto;clearInterval(S.id);$("md").classList.add("hidden");
+  S.ws.forEach(function(x){if(!x.st)x.st="un"});
+  S.used=S.T-Math.max(0,S.left);
+  var c=0,w=0,u=0;S.ws.forEach(function(x){if(x.st==="ok")c++;else if(x.st==="no")w++;else u++});
+  S.c=c;S.w=w;S.u=u;
+  S.filter=w+u?"no":"all";renderResults(S.filter);show("res");
+  var pct=Math.round(c/S.ws.length*100),ring=$("ring"),t0=null;
+  (function anim(tm){if(!t0)t0=tm;var k=Math.min(1,(tm-t0)/900);ring.style.setProperty("--p",pct*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(anim)})(performance.now());
+  if(pct>=50)setTimeout(function(){for(var i=0;i<3;i++)setTimeout(function(){confetti(innerWidth*(.2+Math.random()*.6),innerHeight*.3,90)},i*250)},300);
+}
+function renderResults(f){
+  S.filter=f;var n=S.ws.length,pct=Math.round(S.c/n*100);
+  $("rt").textContent=S.name?t("resN",{name:S.name}):t("resT");
+  $("sc").textContent=S.c+" / "+n;$("pct").textContent=pct+"%";
+  $("rEmo").textContent=pct>=90?"🏆":pct>=75?"🤩":pct>=50?"🙂":pct>=25?"😅":"💪";
+  $("rl").textContent=t("tUsed")+": "+fmt(S.used)+(S.auto?" · "+t("tOut"):"")+(S.best>=3?" · "+t("best")+": 🔥"+S.best:"");
+  $("kc").textContent=S.c;$("kw").textContent=S.w;$("ku").textContent=S.u;
+  [].forEach.call($("fl").children,function(b){b.classList.toggle("on",b.dataset.f===f)});
+  var h="";
+  S.ws.forEach(function(x,i){
+    if(f==="no"&&x.st==="ok")return;var w=x.w,hi=hint(w);
+    h+='<div class="rv '+(x.st==="ok"?"ok":"no")+'"><span class="ico" aria-hidden="true">'+Pic.flat(w.ic)+'</span><div class="w1"><b>'+(i+1)+'. '+esc(tr(w))+'</b>'+(hi?'<small>'+esc(hi)+'</small>':'')+'</div><div class="w2">'
+     +(x.st==="ok"?'':(x.a?'<span class="r">'+esc(x.a)+'</span>':'<span class="mu">'+esc(t("noAns"))+'</span>'))
+     +'<span class="g">'+esc(w.en)+speakBtn(w)+'</span></div></div>';
+  });
+  $("rv").innerHTML=h||'<p class="mu" style="margin-top:10px;text-align:center">'+esc(t("noErr"))+'</p>';
+  var wrong=S.w+S.u;$("rep").classList.toggle("hidden",!wrong);$("rep").textContent=t("rep",{n:wrong})+" ↺";
+}
+
+/* ================= КОНФЕТТИ ================= */
+var cv=$("fx"),cx=cv.getContext("2d"),parts=[],running=false,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fit(){var d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+addEventListener("resize",fit);fit();
+function cssv(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+function confetti(x,y,n,cols){
+  if(reduce)return;
+  cols=cols||["#1e40af","#3b82f6","#93c5fd",cssv("--ok"),"#facc15","#ffffff"];
+  for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=3+Math.random()*7;
+    parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:5+Math.random()*6,h:3+Math.random()*5,c:cols[i%cols.length],life:70+Math.random()*30})}
+  if(!running){running=true;requestAnimationFrame(loop)}
+}
+function loop(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.vy+=.25;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
+    if(p.life<=0||p.y>innerHeight+20){parts.splice(i,1);continue}
+    cx.save();cx.globalAlpha=Math.min(1,p.life/30);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+  if(parts.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,innerWidth,innerHeight)}
+}
+function burst(ok){
+  var r=$("pic").getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  if(ok)confetti(x,y,S.streak>=5?70:40);else confetti(x,y,14,[cssv("--no")]);
+}
+
+/* ================= СОБЫТИЯ ================= */
+$("go").onclick=function(){begin(W,false)};
+$("nm").addEventListener("keydown",function(e){if(e.key==="Enter")begin(W,false)});
+$("again").onclick=function(){show("start");showHero()};
+$("rep").onclick=function(){var list=S.ws.filter(function(x){return x.st!=="ok"}).map(function(x){return x.w});if(list.length)begin(list,true)};
+$("next").onclick=submit;
+$("next").addEventListener("mousedown",function(e){e.preventDefault()});
+$("ans").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();submit()}});
+$("fin").onclick=ask;
+$("mc").onclick=function(){$("md").classList.add("hidden");$("ans").focus()};
+$("mo").onclick=function(){finish(false)};
+$("fl").onclick=function(e){var b=e.target.closest("[data-f]");if(b)renderResults(b.dataset.f)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("md").classList.contains("hidden"))$("mc").onclick()});
+
+/* 3D-иконка на главном экране */
+function showHero(){Pic.show($("heroPic"),"user-astronaut","")}
+applyLang();showHero();
+window.__wordTest={W:W,isRight:isRight,I18N:I18N}; // для автотестов
+})();
+</script>
+<!-- 3D-фон: объёмные синие фигуры (Three.js) -->
+<script>
+(function(){
+var cv=document.getElementById("bg3d");
+if(!window.THREE){return}
+try{
+  var root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var small=Math.min(innerWidth,innerHeight)<600;
+  var R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:!small,powerPreference:"low-power"});
+  R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.5:2));
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.z=16;
+
+  // свет даёт объём
+  var amb=new THREE.AmbientLight(0xffffff,.55);scene.add(amb);
+  var key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(4,6,8);scene.add(key);
+  var rim=new THREE.PointLight(0x60a5fa,1.2,40);rim.position.set(-8,-4,6);scene.add(rim);
+
+  var geos=[
+    new THREE.IcosahedronGeometry(1.2,0),
+    new THREE.TorusGeometry(.95,.36,16,40),
+    new THREE.OctahedronGeometry(1.25,0),
+    new THREE.TorusKnotGeometry(.75,.25,80,12),
+    new THREE.DodecahedronGeometry(1.1,0),
+    new THREE.BoxGeometry(1.5,1.5,1.5)
+  ];
+  var N=small?9:14,objs=[],solids=[],wires=[];
+  for(var i=0;i<N;i++){
+    var wire=i%3===2;
+    var m=wire?new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.35})
+              :new THREE.MeshStandardMaterial({flatShading:true,metalness:.35,roughness:.35,transparent:true,opacity:.9});
+    (wire?wires:solids).push(m);
+    var o=new THREE.Mesh(geos[i%geos.length],m);
+    o.userData={nx:(i%2?1:-1)*(.35+Math.random()*.65),ny:Math.random()*2-1,z:-8+Math.random()*7,
+      rx:(Math.random()-.5)*.012,ry:(Math.random()-.5)*.012+.003,ph:Math.random()*6.28,amp:.3+Math.random()*.5,s:.55+Math.random()*.8};
+    o.scale.setScalar(o.userData.s);o.rotation.set(Math.random()*6,Math.random()*6,0);
+    scene.add(o);objs.push(o);
+  }
+
+  function paint(){
+    var dark=root.getAttribute("data-theme")==="dark";
+    var pal=dark?[0x1e40af,0x2563eb,0x3b82f6,0x1d4ed8]:[0x0b1f4d,0x1e3a8a,0x1e40af,0x3b82f6];
+    solids.forEach(function(m,i){m.color.setHex(pal[i%pal.length]);m.opacity=dark?.85:.9});
+    wires.forEach(function(m){m.color.setHex(dark?0x93c5fd:0x1e40af);m.opacity=dark?.35:.28});
+    amb.intensity=dark?.45:.7;rim.color.setHex(dark?0x60a5fa:0x93c5fd);
+    if(reduce)R.render(scene,cam);
+  }
+  function size(){
+    var w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    objs.forEach(function(o){var u=o.userData,d=cam.position.z-u.z,hh=Math.tan(25*Math.PI/180)*d;
+      // на узком экране фигуры держатся ближе к краям, чтобы не мешать тексту
+      var spreadX=w<700?1.05:1;u.bx=u.nx*hh*cam.aspect*spreadX;u.by=u.ny*hh*.95;o.position.set(u.bx,u.by,u.z)});
+    if(reduce)R.render(scene,cam);
+  }
+  var tx=0,ty=0;
+  addEventListener("resize",size);
+  addEventListener("pointermove",function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+  addEventListener("deviceorientation",function(e){if(e.gamma==null)return;tx=Math.max(-.5,Math.min(.5,e.gamma/60));ty=Math.max(-.5,Math.min(.5,(e.beta-45)/60))},{passive:true});
+  new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  size();paint();R.render(scene,cam);cv.classList.add("on");
+
+  if(!reduce){
+    var running=true;
+    document.addEventListener("visibilitychange",function(){var v=!document.hidden;if(v&&!running){running=true;requestAnimationFrame(loop)}else running=v});
+    function loop(t){
+      if(!running)return;requestAnimationFrame(loop);
+      objs.forEach(function(o){var u=o.userData;o.rotation.x+=u.rx;o.rotation.y+=u.ry;o.position.y=u.by+Math.sin(t/1700+u.ph)*u.amp});
+      scene.rotation.y+=(tx*.35-scene.rotation.y)*.05;scene.rotation.x+=(ty*.25-scene.rotation.x)*.05;
+      R.render(scene,cam);
+    }
+    requestAnimationFrame(loop);
+  }
+}catch(e){cv.style.display="none"}
+})();
+</script>
+</body>
+</html>
