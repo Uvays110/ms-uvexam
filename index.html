@@ -228,6 +228,58 @@ input[type=text]:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 4px va
 .rv .r{color:var(--no);font-weight:700;text-decoration:line-through}
 .res-actions{display:grid;gap:10px;margin-top:18px}
 
+/* ---------- Irregular Verbs (таблица неправильных глаголов) ---------- */
+.verbs{margin-top:16px}
+.vb-head{text-align:center;margin-bottom:16px}
+.vb-head h2{font-size:clamp(1.5rem,6vw,1.95rem);line-height:1.1;margin-bottom:8px}
+.vb-head h2 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vb-sub{font-weight:600;color:var(--m);font-size:.92rem;line-height:1.45}
+.vb-box{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card-2)}
+.vb{width:100%;border-collapse:collapse;table-layout:fixed}
+.vb col.c-n{width:38px}.vb col.c-ar{width:18px}
+.vb th{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);text-align:left;padding:10px 8px 9px;background:color-mix(in srgb,var(--a2) 12%,transparent)}
+.vb th.n{text-align:center;letter-spacing:0}
+.vb td{padding:6px 8px 8px;vertical-align:top;border-top:1px solid var(--line);transition:background .2s}
+.vb tbody tr:hover td{background:color-mix(in srgb,var(--a3) 5%,transparent)}
+.vb td.n{text-align:center;padding:10px 0 0 6px}
+.vb td.n span{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:8px;font-size:.72rem;font-weight:800;color:var(--accent-text);background:color-mix(in srgb,var(--a2) 18%,transparent)}
+.vb td.ar{padding:13px 0 0;text-align:center;color:var(--m);opacity:.65}
+.vb td.ar svg{width:13px;height:13px}
+.vb-w{display:inline-flex;align-items:center;gap:7px;max-width:calc(100% + 8px);border:0;background:transparent;padding:4px 9px 4px 8px;margin:0 0 1px -8px;border-radius:11px;font-weight:800;font-size:1.04rem;line-height:1.2;letter-spacing:-.005em;color:var(--t);text-align:left;transition:background .2s,color .2s,transform .12s}
+.vb-w>span[lang]{white-space:nowrap}
+.vb-w:hover{background:color-mix(in srgb,var(--a3) 13%,transparent)}
+.vb-w:active{transform:scale(.96)}
+.vb-w:focus-visible{outline:2px solid #6366f1;outline-offset:1px}
+.vb-w .ic{flex:none;width:16px;height:16px;display:grid;place-items:center;color:var(--accent-text)}
+.vb-w .ic svg{width:16px;height:16px}
+.vb-w .eq{display:none;flex:none;align-items:flex-end;gap:2px;width:16px;height:14px}
+.vb-w .eq i{display:block;width:3px;border-radius:2px;background:currentColor;height:30%;animation:eq .9s ease-in-out infinite}
+.vb-w .eq i:nth-child(2){animation-delay:-.3s}.vb-w .eq i:nth-child(3){animation-delay:-.6s}.vb-w .eq i:nth-child(4){animation-delay:-.15s}
+.vb-w.playing{background:var(--grad);color:#fff}
+.vb-w.playing .ic{display:none}.vb-w.playing .eq{display:flex}
+.vb-w.loading .ic{animation:blink .8s ease-in-out infinite}
+.vb-m{font-size:.8rem;line-height:1.38;overflow-wrap:anywhere}
+html[lang="uz"] .vb-m[lang="ru"],html:not([lang="uz"]) .vb-m[lang="uz"]{display:none}
+.vb-rd{color:var(--accent-text);font-weight:700}
+.vb-tr{color:var(--m);font-weight:600}
+.vb-legend{margin-top:12px;text-align:center;font-size:.74rem;font-weight:700;color:var(--m)}
+@media (max-width:420px){
+  .vb col.c-n{width:31px}.vb col.c-ar{width:14px}
+  .vb th{padding:9px 6px 8px}
+  .vb td{padding:6px 6px 8px}
+  .vb td.n{padding:10px 0 0 4px}
+  .vb td.ar{padding-top:12px}
+  .vb-w{font-size:1rem;gap:6px;padding:4px 8px 4px 7px;margin-left:-7px}
+  .vb-m{font-size:.78rem}
+}
+@media (max-width:350px){
+  .vb col.c-n{width:27px}.vb col.c-ar{width:12px}
+  .vb td{padding:6px 5px 8px}
+  .vb td.n span{width:21px;height:21px}
+  .vb-w{font-size:.9rem;gap:5px;padding:4px 6px;margin-left:-6px}
+  .vb-m{font-size:.74rem}
+}
+
 .modal{position:fixed;inset:0;background:rgba(3,8,22,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .modal .card{max-width:400px;width:100%;background:var(--card-solid);animation:cardIn .3s}
 .modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
@@ -286,6 +338,23 @@ input[type=text]:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 4px va
       <input type="text" id="nm" autocomplete="off" maxlength="40" data-i18n-ph="namePh">
       <button class="btn pr wide" id="go" type="button" style="margin-top:18px"><span data-i18n="start"></span><span class="arr">→</span></button>
       <p class="credit">Icons: <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome Free</a> (CC BY 4.0) · Voice: <a href="https://github.com/hexgrad/kokoro" target="_blank" rel="noopener">Kokoro-82M</a> (Apache 2.0)</p>
+    </div>
+
+    <!-- IRREGULAR VERBS: одна общая таблица, Present и Past Simple рядом; английское слово звучит по нажатию -->
+    <div class="card verbs" id="verbs">
+      <div class="vb-head">
+        <div class="eyebrow">Grammar · Past Simple</div>
+        <h2>Irregular <b>Verbs</b></h2>
+        <p class="vb-sub" data-i18n="vbSub"></p>
+      </div>
+      <div class="vb-box">
+        <table class="vb">
+          <colgroup><col class="c-n"><col><col class="c-ar"><col></colgroup>
+          <thead><tr><th class="n" scope="col">№</th><th scope="col">Present</th><th aria-hidden="true"></th><th scope="col">Past Simple</th></tr></thead>
+          <tbody id="vbBody"></tbody>
+        </table>
+      </div>
+      <p class="vb-legend" data-i18n="vbLegend"></p>
     </div>
   </section>
 
@@ -439,7 +508,8 @@ var I18N={
   rep:"Повторить ошибки ({n})",again:"Пройти весь тест заново",repeatMode:"Повтор ошибок",
   g:["Отлично","Хорошо","Неплохо","Есть над чем поработать","Начни с повторения"],
   cat_ord:"порядковое числительное",cat_month:"месяц",h_pl:"мн. число",h_adj:"прилагательное",
-  listen:"Слушать",theme:"Сменить тему"},
+  listen:"Слушать",theme:"Сменить тему",
+  vbSub:"Нажми на английское слово — услышишь, как оно звучит.",vbLegend:"Слово · [чтение] · перевод"},
  uz:{sub:"So’zlar bo’yicha testga tayyorgarlik",words:"so’z",time:"vaqt",pts:"har so’z uchun ball",
   r1:"Rasm va so’z tarjimasini ko’rasiz, so’zni esa <b>inglizcha</b> xatosiz yozasiz.",
   r2:"So’zlar birma-bir beriladi, orqaga qaytib bo’lmaydi.",
@@ -457,7 +527,8 @@ var I18N={
   rep:"Xatolarni takrorlash ({n})",again:"Butun testni qayta topshirish",repeatMode:"Xatolarni takrorlash",
   g:["A’lo","Yaxshi","Yomon emas","Mashq qilish kerak","Takrorlashdan boshlang"],
   cat_ord:"tartib son",cat_month:"oy",h_pl:"ko’plik",h_adj:"sifat",
-  listen:"Tinglash",theme:"Mavzuni almashtirish"}
+  listen:"Tinglash",theme:"Mavzuni almashtirish",
+  vbSub:"Inglizcha so’zni bosing — qanday talaffuz qilinishini eshitasiz.",vbLegend:"So’z · [o’qilishi] · tarjimasi"}
 };
 var L="ru";
 try{var sl=localStorage.getItem("lang");if(sl==="ru"||sl==="uz")L=sl}catch(e){}
@@ -715,6 +786,42 @@ $("mc").onclick=function(){$("md").classList.add("hidden");$("ans").focus()};
 $("mo").onclick=function(){finish(false)};
 $("fl").onclick=function(e){var b=e.target.closest("[data-f]");if(b)renderResults(b.dataset.f)};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("md").classList.contains("hidden"))$("mc").onclick()});
+
+/* ================= IRREGULAR VERBS =================
+   15 глаголов: Present и Past Simple рядом, у каждой формы — чтение и перевод.
+   Нажатие на английское слово — запись тем же голосом Kokoro (audio/verbs/<slug>.mp3)
+   через общий плеер Audio1: звуки не накладываются, работает на iPhone. */
+var VERBS=[ // [английский, чтение RU, перевод RU, чтение UZ, перевод UZ] — Present, затем Past Simple
+ [["Be","би","Быть","bi","Bo’lmoq"],["Was / Were","уоз / уё","Был / Были","uoz / uyo","Edi / Edilar"]],
+ [["Can","кэн","Мочь","ken","Qila olmoq"],["Could","куд","Мог","kud","Qila olardi"]],
+ [["Come","кам","Приходить","kam","Kelmoq"],["Came","кейм","Пришёл","keym","Keldi"]],
+ [["Fall","фол","Падать","fol","Yiqilmoq"],["Fell","фел","Упал","fel","Yiqildi"]],
+ [["Get","гет","Получать","get","Olmoq"],["Got","гот","Получил","got","Oldi"]],
+ [["Go","гоу","Идти / ехать","gou","Bormoq"],["Went","уэнт","Пошёл / поехал","uent","Bordi"]],
+ [["Have","хэв","Иметь","hev","Ega bo’lmoq"],["Had","хэд","Имел","hed","Ega edi"]],
+ [["Know","ноу","Знать","nou","Bilmoq"],["Knew","нью","Знал","nyu","Bilardi"]],
+ [["Leave","лив","Уходить","liv","Ketmoq"],["Left","лефт","Ушёл","left","Ketdi"]],
+ [["Lose","луз","Терять","luz","Yo’qotmoq"],["Lost","лост","Потерял","lost","Yo’qotdi"]],
+ [["Meet","мит","Встречать","mit","Uchrashmoq"],["Met","мет","Встретил","met","Uchrashdi"]],
+ [["Say","сэй","Говорить","sey","Aytmoq"],["Said","сэд","Сказал","sed","Aytdi"]],
+ [["See","си","Видеть","si","Ko’rmoq"],["Saw","со","Увидел","so","Ko’rdi"]],
+ [["Sell","сэл","Продавать","sel","Sotmoq"],["Sold","соулд","Продал","sould","Sotdi"]],
+ [["Write","райт","Писать","rayt","Yozmoq"],["Wrote","роут","Написал","rout","Yozdi"]]
+];
+var VB_AUDIO={},
+    VB_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+// чтение и перевод есть на обоих языках; видна та строка, чей язык выбран (html[lang] ставит applyLang)
+function vbMeta(lang,rd,tr){return '<div class="vb-m" lang="'+lang+'"><span class="vb-rd">['+esc(rd)+']</span> <span class="vb-tr">'+esc(tr)+'</span></div>'}
+function vbCell(f){
+  var s=f[0].toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-+|-+$/g,"");
+  VB_AUDIO[s]={slug:"verbs/"+s,say:f[0].toLowerCase().replace(/\s*\/\s*/g,", ")};
+  return '<td><button type="button" class="vb-w" data-verb="'+s+'"><span lang="en">'+esc(f[0])+'</span>'+SPK+'</button>'
+    +vbMeta("ru",f[1],f[2])+vbMeta("uz",f[3],f[4])+'</td>';
+}
+$("vbBody").innerHTML=VERBS.map(function(v,i){
+  return '<tr><td class="n"><span>'+(i+1)+'</span></td>'+vbCell(v[0])+'<td class="ar">'+VB_ARROW+'</td>'+vbCell(v[1])+'</tr>';
+}).join("");
+$("verbs").addEventListener("click",function(e){var b=e.target.closest("[data-verb]");if(!b)return;e.preventDefault();Audio1.play(VB_AUDIO[b.dataset.verb],b)});
 
 /* Главный экран: три мини-иллюстрации */
 $("heroArt").innerHTML=art(W[24])+art(W[4])+art(W[26]);
