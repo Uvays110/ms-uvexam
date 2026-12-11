@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Unit Test 8 — Word Test</title>
-<meta name="description" content="Unit Test 8: тренажёр слов — переводишь с русского или узбекского на английский.">
+<title>Word Test — Unit 8 · Unit 9 · Irregular Verbs</title>
+<meta name="description" content="Word Test: Unit Test 8, Unit Test 9 и Irregular Verbs — тренажёр слов: перевод с русского или узбекского на английский, произношение и проверка ответов.">
 <meta name="theme-color" content="#070f24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,9 +63,21 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :root[data-theme="light"] .bgfx i{opacity:.16}
 @keyframes drift{to{transform:translate(-4vmax,4vmax) scale(1.08)}}
 
-.wrap{max-width:600px;margin:0 auto;padding:14px 18px 56px;overflow-x:clip}
+/* 3D-фон (WebGL, js/bg3d.js): поверх мягкого свечения, под содержимым */
+#bg3d{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+#bg3d.on{opacity:1}
+.has3d .bgfx::before{opacity:.3}
+
+.wrap{max-width:1080px;margin:0 auto;padding:14px 18px 56px;overflow-x:clip}
+/* экраны: тесты — узкая колонка, главная и глаголы — шире */
+.screen{max-width:600px;margin:0 auto}
+.screen.wide{max-width:1080px}
+.screen.mid{max-width:880px}
+.screen.enter{animation:screenIn .5s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
-.logo{display:flex;align-items:center;gap:10px;font:700 .95rem Unbounded,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 .95rem Unbounded,sans-serif;letter-spacing:-.01em;white-space:nowrap;color:inherit;text-decoration:none;border-radius:12px}
+.logo:focus-visible{outline:2px solid #818cf8;outline-offset:4px}
 .logo .mark{width:34px;height:34px;border-radius:11px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 20px -8px #4f46e5}
 .logo .mark svg{width:19px;height:19px;color:#fff}
 .hd-r{display:flex;align-items:center;gap:8px}
@@ -167,10 +179,10 @@ input[type=text]:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 4px va
 .tr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(1.4rem,5.8vw,1.8rem);line-height:1.22;letter-spacing:-.01em;color:var(--t);margin:6px 0 10px;overflow-wrap:anywhere;hyphens:none}
 .tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--a2) 16%,transparent);color:var(--accent-text)}
 .tag:empty{visibility:hidden}
-#ans{font-size:1.4rem;text-align:center;font-weight:700;margin-top:20px;letter-spacing:.01em;padding:14px 16px}
-#ans.bad{border-color:var(--no);background:var(--no-s);animation:sh .4s}
-#ans.good{border-color:var(--ok);background:var(--ok-s)}
-#ans[readonly]{opacity:.9}
+#ans,#vans{font-size:1.4rem;text-align:center;font-weight:700;margin-top:20px;letter-spacing:.01em;padding:14px 16px}
+#ans.bad,#vans.bad{border-color:var(--no);background:var(--no-s);animation:sh .4s}
+#ans.good,#vans.good{border-color:var(--ok);background:var(--ok-s)}
+#ans[readonly],#vans[readonly]{opacity:.9}
 @keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .qcard.fx-good{box-shadow:0 0 0 2px var(--ok),var(--shadow)}
 .qcard.fx-bad{box-shadow:0 0 0 2px var(--no),var(--shadow)}
@@ -228,25 +240,130 @@ input[type=text]:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 4px va
 .rv .r{color:var(--no);font-weight:700;text-decoration:line-through}
 .res-actions{display:grid;gap:10px;margin-top:18px}
 
-/* ---------- Irregular Verbs (таблица неправильных глаголов) ---------- */
-.verbs{margin-top:16px}
-.vb-head{text-align:center;margin-bottom:16px}
-.vb-head h2{font-size:clamp(1.5rem,6vw,1.95rem);line-height:1.1;margin-bottom:8px}
-.vb-head h2 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vb-sub{font-weight:600;color:var(--m);font-size:.92rem;line-height:1.45}
-.vb-box{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card-2)}
-.vb{width:100%;border-collapse:collapse;table-layout:fixed}
-.vb col.c-n{width:38px}.vb col.c-ar{width:18px}
-.vb th{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);text-align:left;padding:10px 8px 9px;background:color-mix(in srgb,var(--a2) 12%,transparent)}
-.vb th.n{text-align:center;letter-spacing:0}
-.vb td{padding:6px 8px 8px;vertical-align:top;border-top:1px solid var(--line);transition:background .2s}
-.vb tbody tr:hover td{background:color-mix(in srgb,var(--a3) 5%,transparent)}
-.vb td.n{text-align:center;padding:10px 0 0 6px}
-.vb td.n span{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:8px;font-size:.72rem;font-weight:800;color:var(--accent-text);background:color-mix(in srgb,var(--a2) 18%,transparent)}
-.vb td.ar{padding:13px 0 0;text-align:center;color:var(--m);opacity:.65}
-.vb td.ar svg{width:13px;height:13px}
-.vb-w{display:inline-flex;align-items:center;gap:7px;max-width:calc(100% + 8px);border:0;background:transparent;padding:4px 9px 4px 8px;margin:0 0 1px -8px;border-radius:11px;font-weight:800;font-size:1.04rem;line-height:1.2;letter-spacing:-.005em;color:var(--t);text-align:left;transition:background .2s,color .2s,transform .12s}
+/* ---------- навигация: «назад» ---------- */
+.back{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:8px 15px 8px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--m);font-weight:700;font-size:.86rem;text-decoration:none;transition:color .2s,border-color .2s,transform .12s}
+.back:hover{color:var(--t);border-color:var(--line-2)}
+.back:active{transform:scale(.97)}
+.back:focus-visible{outline:2px solid #818cf8;outline-offset:3px}
+.back svg{width:16px;height:16px;transition:transform .2s}
+.back:hover svg{transform:translateX(-3px)}
+
+/* ---------- главная: три папки ---------- */
+.home-hero{text-align:center;padding:22px 0 2px}
+.home-hero h1{font-size:clamp(2rem,6.2vw,3.05rem);line-height:1.06;margin:2px 0 12px}
+.home-hero h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-hero .sub{font-weight:600;color:var(--m);max-width:540px;margin:0 auto;font-size:1.02rem}
+.folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:34px}
+.folder{--c1:#a5b4fc;--c2:#4f46e5;--fb:color-mix(in srgb,var(--c2) 36%,var(--card-solid));--fl:color-mix(in srgb,var(--c1) 26%,transparent);
+  position:relative;display:flex;flex-direction:column;padding-top:24px;color:inherit;text-decoration:none;isolation:isolate;border-radius:22px;
+  -webkit-tap-highlight-color:transparent;transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+.screen.enter .folder{animation:folderIn .7s cubic-bezier(.2,.9,.3,1.1) backwards;animation-delay:calc(var(--i,0)*90ms + 90ms)}
+@keyframes folderIn{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.folder:focus-visible{outline:2px solid #818cf8;outline-offset:6px}
+.f-back{position:absolute;left:0;right:0;top:24px;bottom:0;z-index:1;border-radius:0 20px 22px 22px;border:1px solid var(--fl);
+  background:linear-gradient(180deg,var(--fb),color-mix(in srgb,var(--c2) 16%,var(--card-solid)))}
+.f-tab{position:absolute;left:0;top:0;z-index:1;height:25px;display:flex;align-items:center;gap:7px;padding:1px 18px 0 14px;border:1px solid var(--fl);border-bottom:0;border-radius:13px 13px 0 0;background:var(--fb);
+  font:800 .64rem/1 Manrope,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:color-mix(in srgb,var(--c1) 82%,#fff)}
+.f-tab i{width:6px;height:6px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c1)}
+.f-sheet{position:absolute;left:18px;right:18px;top:34px;height:84px;z-index:2;border-radius:12px;transform:rotate(-1.6deg);transform-origin:50% 100%;
+  background:repeating-linear-gradient(180deg,transparent 0 10px,rgba(30,58,138,.1) 10px 11px) 16px 16px/calc(100% - 32px) 100% no-repeat,linear-gradient(180deg,#f7f9ff,#e3e9fb);
+  box-shadow:0 -8px 18px -10px rgba(0,0,0,.45);transition:transform .55s cubic-bezier(.2,.9,.3,1.25)}
+.f-sheet.s2{left:32px;right:12px;top:40px;transform:rotate(2.4deg);background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 48%,#fff),color-mix(in srgb,var(--c1) 26%,#e3e9fb))}
+:root:not([data-theme="light"]) .f-sheet{filter:brightness(.9) saturate(.9)}
+.f-front{position:relative;z-index:3;flex:1 1 auto;display:flex;flex-direction:column;margin-top:44px;min-height:214px;padding:20px 20px 18px;border-radius:18px 18px 22px 22px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--c2) 34%,var(--card-solid)),color-mix(in srgb,var(--c2) 13%,var(--card-solid)) 62%,color-mix(in srgb,var(--c2) 22%,var(--card-solid)));
+  border:1px solid color-mix(in srgb,var(--c1) 32%,transparent);box-shadow:0 30px 60px -34px var(--c2),inset 0 1px 0 rgba(255,255,255,.14);
+  transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.9,.3,1.1),box-shadow .35s}
+.f-front::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.1),transparent 55%)}
+.f-row{display:flex;align-items:center;gap:14px}
+.f-row .art{--s:58px;border-radius:17px;animation:none;box-shadow:0 14px 26px -18px var(--c2)}
+.f-num{margin-left:auto;align-self:flex-start;font:700 2.3rem/1 Unbounded,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--c1) 50%,transparent)}
+.f-title{display:block;font:700 1.36rem/1.15 Unbounded,sans-serif;letter-spacing:-.015em;margin:16px 0 6px}
+.f-desc{display:block;color:var(--m);font-weight:600;font-size:.92rem;line-height:1.45}
+.f-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px}
+.f-meta{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.f-chip{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:800;padding:5px 9px;border-radius:99px;white-space:nowrap;
+  background:color-mix(in srgb,var(--c2) 22%,transparent);border:1px solid color-mix(in srgb,var(--c1) 22%,transparent);color:color-mix(in srgb,var(--c1) 72%,var(--t))}
+.f-chip svg{width:12px;height:12px;fill:currentColor}
+.f-chip.best{color:#fde68a;border-color:rgba(253,230,138,.3);background:rgba(217,119,6,.16)}
+.f-open{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;padding:9px 14px;border-radius:12px;background:var(--grad);color:#fff;box-shadow:0 10px 22px -12px #4f46e5}
+.f-open .arr{transition:transform .25s}
+@media (hover:hover){
+  .folder:hover{transform:translateY(-6px)}
+  .folder:hover .f-front{transform:perspective(1000px) rotateX(-9deg);box-shadow:0 44px 70px -34px var(--c2),inset 0 1px 0 rgba(255,255,255,.2)}
+  .folder:hover .f-sheet{transform:translateY(-16px) rotate(-3.5deg)}
+  .folder:hover .f-sheet.s2{transform:translateY(-9px) rotate(4.2deg)}
+  .folder:hover .f-open .arr{transform:translateX(3px)}
+}
+.folder:active{transform:translateY(-2px) scale(.985)}
+:root[data-theme="light"] .f-tab,:root[data-theme="light"] .f-chip{color:var(--c2)}
+:root[data-theme="light"] .f-chip.best{color:#b45309}
+:root[data-theme="light"] .f-num{-webkit-text-stroke-color:color-mix(in srgb,var(--c2) 40%,transparent)}
+.home-foot{margin-top:30px;text-align:center;font-size:.72rem;color:var(--m);line-height:1.5}
+.home-foot a{color:inherit}
+@media (max-width:860px){
+  .folders{grid-template-columns:1fr;gap:16px;max-width:560px;margin:24px auto 0}
+  .f-front{min-height:0}
+}
+@media (max-width:420px){
+  .home-hero{padding-top:10px}
+  .folder{padding-top:22px}
+  .f-tab{height:23px}
+  .f-back{top:22px}
+  .f-sheet{top:30px;height:70px}.f-sheet.s2{top:35px}
+  .f-front{margin-top:36px;padding:16px 16px 15px}
+  .f-row .art{--s:50px;border-radius:15px}
+  .f-num{font-size:1.95rem}
+  .f-title{font-size:1.22rem;margin:12px 0 4px}
+  .f-desc{font-size:.88rem}
+  .f-foot{padding-top:13px}
+}
+
+/* ---------- Unit 9: русский и узбекский перевод вместе, одним размером ---------- */
+.tr.dual{display:grid;gap:7px;justify-items:center;font-size:clamp(1.15rem,5vw,1.5rem);line-height:1.25}
+.tl{display:flex;align-items:baseline;justify-content:center;gap:9px;max-width:100%}
+.tl .lg{flex:none;font:800 .6rem/1 Manrope,sans-serif;letter-spacing:.08em;padding:4px 6px 3px;border-radius:6px;background:color-mix(in srgb,var(--a2) 18%,transparent);color:var(--accent-text);position:relative;top:-.2em}
+.tl .tx{min-width:0;overflow-wrap:anywhere}
+
+/* ---------- Irregular Verbs: карточка, тренировка, таблица ---------- */
+.vcard{padding-top:26px}
+.vh{display:flex;align-items:center;gap:16px}
+.vh .art{--s:66px;border-radius:20px}
+.vh h1{font-size:clamp(1.7rem,6.4vw,2.4rem);line-height:1.04}
+.vh h1 b,.vt-head h2 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vh .eyebrow{margin-bottom:8px}
+.vsub{margin-top:14px;font-weight:600;color:var(--m);line-height:1.5}
+.vset{display:grid;gap:16px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.vset h2{font-size:1.1rem}
+.vset .lbl{font-weight:800;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin:0 0 7px}
+.fl.seg{margin:0}
+.fl.seg .btn{white-space:nowrap;padding:9px 6px;font-size:.9rem}
+.vm-hint{font-size:.86rem;color:var(--m);font-weight:600;margin-top:8px;min-height:1.3em}
+.vnote{font-size:.8rem;color:var(--m);font-weight:600;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
+.vnote b{color:var(--t)}
+@media (min-width:720px){.vset{grid-template-columns:1.35fr 1fr;align-items:start}.vset .full{grid-column:1/-1}}
+.vtable{margin-top:16px}
+.vt-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:14px}
+.vt-head h2{font-size:clamp(1.2rem,4.6vw,1.45rem)}
+.vt-head p{font-size:.84rem;color:var(--m);font-weight:600}
+.vt-box{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card-2)}
+.vt{width:100%;border-collapse:collapse;table-layout:fixed}
+.vt col.c-n{width:46px}.vt col.c-ar{width:24px}.vt col.c-v1{width:21%}.vt col.c-v2{width:23%}
+.vt th{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text);text-align:left;padding:11px 10px 10px;background:color-mix(in srgb,var(--a2) 12%,transparent)}
+.vt th.n{text-align:center;letter-spacing:0}
+.vt .vtag{display:inline-block;margin-left:3px;padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--a2) 22%,transparent);letter-spacing:.04em}
+.vt td{padding:8px 10px;vertical-align:middle;border-top:1px solid var(--line)}
+.vt tbody tr{transition:background .2s}
+.vt tbody tr:hover{background:color-mix(in srgb,var(--a3) 5%,transparent)}
+.vt td.n{text-align:center}
+.vt td.n span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;font-size:.72rem;font-weight:800;color:var(--accent-text);background:color-mix(in srgb,var(--a2) 18%,transparent)}
+.vt td.ar{text-align:center;color:var(--m);opacity:.65;padding-left:0;padding-right:0}
+.vt td.ar svg{width:13px;height:13px;vertical-align:middle}
+.vt td.t{font-size:.88rem;font-weight:600;line-height:1.38;color:var(--m);overflow-wrap:anywhere}
+.vt .note{display:block;margin:-1px 0 0 1px;font-size:.74rem;font-weight:800;color:var(--accent-text)}
+.vb-w{display:inline-flex;align-items:center;gap:7px;max-width:calc(100% + 8px);border:0;background:transparent;padding:4px 9px 4px 8px;margin:0 0 0 -8px;border-radius:11px;font-weight:800;font-size:1.04rem;line-height:1.2;letter-spacing:-.005em;color:var(--t);text-align:left;transition:background .2s,color .2s,transform .12s}
 .vb-w>span[lang]{white-space:nowrap}
+.vb-w.multi>span[lang]{white-space:normal}
 .vb-w:hover{background:color-mix(in srgb,var(--a3) 13%,transparent)}
 .vb-w:active{transform:scale(.96)}
 .vb-w:focus-visible{outline:2px solid #6366f1;outline-offset:1px}
@@ -258,27 +375,36 @@ input[type=text]:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 4px va
 .vb-w.playing{background:var(--grad);color:#fff}
 .vb-w.playing .ic{display:none}.vb-w.playing .eq{display:flex}
 .vb-w.loading .ic{animation:blink .8s ease-in-out infinite}
-.vb-m{font-size:.8rem;line-height:1.38;overflow-wrap:anywhere}
-html[lang="uz"] .vb-m[lang="ru"],html:not([lang="uz"]) .vb-m[lang="uz"]{display:none}
-.vb-rd{color:var(--accent-text);font-weight:700}
-.vb-tr{color:var(--m);font-weight:600}
-.vb-legend{margin-top:12px;text-align:center;font-size:.74rem;font-weight:700;color:var(--m)}
-@media (max-width:420px){
-  .vb col.c-n{width:31px}.vb col.c-ar{width:14px}
-  .vb th{padding:9px 6px 8px}
-  .vb td{padding:6px 6px 8px}
-  .vb td.n{padding:10px 0 0 4px}
-  .vb td.ar{padding-top:12px}
+@media (max-width:719px){
+  .vt,.vt thead,.vt tbody{display:block}
+  .vt colgroup{display:none}
+  .vt tr{display:grid;grid-template-columns:34px minmax(0,.9fr) 18px minmax(0,1.1fr);align-items:center}
+  .vt th.t{display:none}
+  .vt th{padding:10px 6px 9px}
+  .vt tbody tr{border-top:1px solid var(--line);padding:6px 4px 9px}
+  .vt td{border-top:0;padding:4px 6px}
+  .vt td.t{grid-column:2/-1;display:flex;align-items:baseline;gap:8px;padding:2px 6px 0;font-size:.84rem}
+  .vt td.t::before{content:attr(data-l);flex:none;font:800 .56rem/1 Manrope,sans-serif;letter-spacing:.08em;padding:3px 5px 2px;border-radius:5px;background:color-mix(in srgb,var(--a2) 16%,transparent);color:var(--accent-text);position:relative;top:-.1em}
   .vb-w{font-size:1rem;gap:6px;padding:4px 8px 4px 7px;margin-left:-7px}
-  .vb-m{font-size:.78rem}
 }
 @media (max-width:350px){
-  .vb col.c-n{width:27px}.vb col.c-ar{width:12px}
-  .vb td{padding:6px 5px 8px}
-  .vb td.n span{width:21px;height:21px}
-  .vb-w{font-size:.9rem;gap:5px;padding:4px 6px;margin-left:-6px}
-  .vb-m{font-size:.74rem}
+  .vt tr{grid-template-columns:28px minmax(0,.9fr) 14px minmax(0,1.1fr)}
+  .vt td{padding:4px 4px}
+  .vt td.n span{width:21px;height:21px}
+  .vb-w{font-size:.92rem;gap:5px;padding:4px 6px;margin-left:-6px}
 }
+
+/* ---------- тренировка глаголов ---------- */
+.vq{padding-top:24px}
+.vq-dir{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);background:color-mix(in srgb,var(--a2) 16%,transparent);border:1px solid color-mix(in srgb,var(--a2) 30%,transparent);padding:5px 12px;border-radius:99px}
+.vq-dir b{font-weight:800;color:var(--t)}
+.vq-word{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;margin:16px 0 4px}
+.vq-word>b{font:700 clamp(2rem,10vw,2.8rem)/1.08 Unbounded,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.vq-note{display:block;width:100%;font-weight:800;color:var(--accent-text);font-size:.95rem;margin-top:-2px}
+.vq-tr{display:grid;gap:5px;justify-items:center;margin:8px 0 2px;font-size:1.02rem;font-weight:700;color:var(--m)}
+.vq-ask{margin-top:16px;font-weight:800;font-size:.95rem}
+.vq-ask .to{color:var(--accent-text)}
+.rv .w1 small.vd{font-weight:800;color:var(--accent-text);letter-spacing:.04em}
 
 .modal{position:fixed;inset:0;background:rgba(3,8,22,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .modal .card{max-width:400px;width:100%;background:var(--card-solid);animation:cardIn .3s}
@@ -302,11 +428,12 @@ html[lang="uz"] .vb-m[lang="ru"],html:not([lang="uz"]) .vb-m[lang="uz"]{display:
 <!-- градиенты для 2D-иллюстраций (не display:none — иначе Safari их не видит) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="grads"></defs></svg>
 <div class="bgfx" aria-hidden="true"><i></i><i></i></div>
+<canvas id="bg3d" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <div class="wrap">
   <div class="hd">
-    <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2.5zM4 19.5A2 2 0 0 0 6 21h12"/><path d="M9 8h5"/></svg></span><span class="txt">Word Test</span></div>
+    <a class="logo" href="#" data-home aria-label="Word Test"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2.5zM4 19.5A2 2 0 0 0 6 21h12"/><path d="M9 8h5"/></svg></span><span class="txt">Word Test</span></a>
     <div class="hd-r">
       <div class="lang" id="lang" role="group" aria-label="Язык / Til" data-l="ru">
         <span class="knob" aria-hidden="true"></span>
@@ -316,8 +443,51 @@ html[lang="uz"] .vb-m[lang="ru"],html:not([lang="uz"]) .vb-m[lang="uz"]{display:
     </div>
   </div>
 
+  <!-- ГЛАВНАЯ: три раздела-папки -->
+  <section id="home" class="screen wide hidden">
+    <div class="home-hero">
+      <div class="eyebrow">English · Vocabulary</div>
+      <h1 data-i18n-html="hTitle"></h1>
+      <p class="sub" data-i18n="hSub"></p>
+    </div>
+    <nav class="folders" aria-label="Unit Test 8 · Unit Test 9 · Irregular Verbs">
+      <a class="folder" href="#unit8" data-go style="--i:0;--c1:#a5b4fc;--c2:#4f46e5">
+        <span class="f-back" aria-hidden="true"></span><span class="f-tab" aria-hidden="true"><i></i>Unit 8</span>
+        <span class="f-sheet" aria-hidden="true"></span><span class="f-sheet s2" aria-hidden="true"></span>
+        <span class="f-front">
+          <span class="f-row"><span class="f-ic" id="f8Art" aria-hidden="true"></span><span class="f-num" aria-hidden="true">08</span></span>
+          <span class="f-title">Unit Test 8</span>
+          <span class="f-desc" data-i18n="f8"></span>
+          <span class="f-foot"><span class="f-meta" id="m8"></span><span class="f-open"><span data-i18n="open"></span><span class="arr" aria-hidden="true">→</span></span></span>
+        </span>
+      </a>
+      <a class="folder" href="#unit9" data-go style="--i:1;--c1:#7dd3fc;--c2:#2563eb">
+        <span class="f-back" aria-hidden="true"></span><span class="f-tab" aria-hidden="true"><i></i>Unit 9</span>
+        <span class="f-sheet" aria-hidden="true"></span><span class="f-sheet s2" aria-hidden="true"></span>
+        <span class="f-front">
+          <span class="f-row"><span class="f-ic" id="f9Art" aria-hidden="true"></span><span class="f-num" aria-hidden="true">09</span></span>
+          <span class="f-title">Unit Test 9</span>
+          <span class="f-desc" data-i18n="f9"></span>
+          <span class="f-foot"><span class="f-meta" id="m9"></span><span class="f-open"><span data-i18n="open"></span><span class="arr" aria-hidden="true">→</span></span></span>
+        </span>
+      </a>
+      <a class="folder" href="#verbs" data-go style="--i:2;--c1:#d8b4fe;--c2:#7c3aed">
+        <span class="f-back" aria-hidden="true"></span><span class="f-tab" aria-hidden="true"><i></i>Grammar</span>
+        <span class="f-sheet" aria-hidden="true"></span><span class="f-sheet s2" aria-hidden="true"></span>
+        <span class="f-front">
+          <span class="f-row"><span class="f-ic" id="fvArt" aria-hidden="true"></span><span class="f-num" aria-hidden="true">V2</span></span>
+          <span class="f-title">Irregular Verbs</span>
+          <span class="f-desc" data-i18n="fv"></span>
+          <span class="f-foot"><span class="f-meta" id="mv"></span><span class="f-open"><span data-i18n="open"></span><span class="arr" aria-hidden="true">→</span></span></span>
+        </span>
+      </a>
+    </nav>
+    <p class="home-foot">Icons: <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome Free</a> (CC BY 4.0) · Voice: <a href="https://github.com/hexgrad/kokoro" target="_blank" rel="noopener">Kokoro-82M</a> (Apache 2.0)</p>
+  </section>
+
   <!-- СТАРТ -->
-  <section id="start">
+  <section id="start" class="screen hidden">
+    <a class="back" href="#" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="back"></span></a>
     <div class="card hero">
       <div class="hero-art" id="heroArt" aria-hidden="true"></div>
       <div class="eyebrow">Unit 8 · Vocabulary</div>
@@ -340,26 +510,36 @@ html[lang="uz"] .vb-m[lang="ru"],html:not([lang="uz"]) .vb-m[lang="uz"]{display:
       <p class="credit">Icons: <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome Free</a> (CC BY 4.0) · Voice: <a href="https://github.com/hexgrad/kokoro" target="_blank" rel="noopener">Kokoro-82M</a> (Apache 2.0)</p>
     </div>
 
-    <!-- IRREGULAR VERBS: одна общая таблица, Present и Past Simple рядом; английское слово звучит по нажатию -->
-    <div class="card verbs" id="verbs">
-      <div class="vb-head">
-        <div class="eyebrow">Grammar · Past Simple</div>
-        <h2>Irregular <b>Verbs</b></h2>
-        <p class="vb-sub" data-i18n="vbSub"></p>
+  </section>
+
+  <!-- СТАРТ: Unit Test 9 -->
+  <section id="start9" class="screen hidden">
+    <a class="back" href="#" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="back"></span></a>
+    <div class="card hero">
+      <div class="hero-art" id="heroArt9" aria-hidden="true"></div>
+      <div class="eyebrow">Unit 9 · Vocabulary</div>
+      <h1>Unit <b>Test 9</b></h1>
+      <div class="sub" data-i18n="sub"></div>
+      <div class="chips">
+        <div class="chip"><b id="cWords9"></b><span data-i18n="words"></span></div>
+        <div class="chip"><b id="cTime9"></b><span data-i18n="time"></span></div>
+        <div class="chip"><b>1</b><span data-i18n="pts"></span></div>
       </div>
-      <div class="vb-box">
-        <table class="vb">
-          <colgroup><col class="c-n"><col><col class="c-ar"><col></colgroup>
-          <thead><tr><th class="n" scope="col">№</th><th scope="col">Present</th><th aria-hidden="true"></th><th scope="col">Past Simple</th></tr></thead>
-          <tbody id="vbBody"></tbody>
-        </table>
-      </div>
-      <p class="vb-legend" data-i18n="vbLegend"></p>
+      <ul class="rules">
+        <li><span data-i18n-html="r1b"></span></li>
+        <li><span data-i18n="r2"></span></li>
+        <li><span data-i18n="r3"></span></li>
+        <li><span data-i18n="r4"></span></li>
+      </ul>
+      <label for="nm9" data-i18n="nameLabel"></label>
+      <input type="text" id="nm9" autocomplete="off" maxlength="40" data-i18n-ph="namePh">
+      <button class="btn pr wide" id="go9" type="button" style="margin-top:18px"><span data-i18n="start"></span><span class="arr">→</span></button>
+      <p class="credit">Icons: <a href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome Free</a> (CC BY 4.0) · Voice: <a href="https://github.com/hexgrad/kokoro" target="_blank" rel="noopener">Kokoro-82M</a> (Apache 2.0)</p>
     </div>
   </section>
 
   <!-- ТЕСТ -->
-  <section id="quiz" class="hidden">
+  <section id="quiz" class="screen hidden">
     <div class="top">
       <span class="pill" id="cnt"></span>
       <span class="pill streak" id="stk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 1.5s.9 3.2-1.3 6.1C10.4 10 8 10.8 8 14.5a4 4 0 0 0 8 0c0-1.6-.8-2.6-.8-2.6S18 13.4 18 16.5A6 6 0 0 1 6 16c0-5.7 5.6-7.6 7.5-14.5z"/></svg><span id="stkN">0</span></span>
@@ -379,7 +559,7 @@ html[lang="uz"] .vb-m[lang="ru"],html:not([lang="uz"]) .vb-m[lang="uz"]{display:
   </section>
 
   <!-- РЕЗУЛЬТАТ -->
-  <section id="res" class="hidden">
+  <section id="res" class="screen hidden">
     <div class="card">
       <div class="res-head">
         <h2 id="rt"></h2>
@@ -396,6 +576,85 @@ html[lang="uz"] .vb-m[lang="ru"],html:not([lang="uz"]) .vb-m[lang="uz"]{display:
       <div class="res-actions">
         <button class="btn pr wide" id="rep" type="button"></button>
         <button class="btn wide" id="again" type="button" data-i18n="again"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IRREGULAR VERBS: 35 глаголов из таблицы учебника (Infinitive и Past Simple), тренировка и таблица -->
+  <section id="verbs" class="screen mid hidden">
+    <a class="back" href="#" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="back"></span></a>
+    <div class="card vcard">
+      <div class="vh">
+        <span id="vArt" aria-hidden="true"></span>
+        <div><div class="eyebrow">Grammar · Past Simple</div><h1>Irregular <b>Verbs</b></h1></div>
+      </div>
+      <p class="vsub" data-i18n="vSub"></p>
+      <div class="vset">
+        <div class="full"><h2 data-i18n="vTrain"></h2><p class="mu" style="margin-top:4px;font-weight:600;font-size:.92rem" data-i18n="vTrainSub"></p></div>
+        <div>
+          <div class="lbl" id="vModeL" data-i18n="vMode"></div>
+          <div class="fl seg" id="vMode" role="group" aria-labelledby="vModeL"><button class="btn" type="button" data-m="12">V1 → V2</button><button class="btn" type="button" data-m="21">V2 → V1</button><button class="btn" type="button" data-m="mix" data-i18n="vMix"></button></div>
+          <p class="vm-hint" id="vMHint"></p>
+        </div>
+        <div>
+          <div class="lbl" id="vCountL" data-i18n="vCount"></div>
+          <div class="fl seg" id="vCount" role="group" aria-labelledby="vCountL"><button class="btn" type="button" data-n="10">10</button><button class="btn" type="button" data-n="20">20</button><button class="btn" type="button" data-n="35" data-i18n="vAll"></button></div>
+        </div>
+        <p class="vnote full" data-i18n-html="vNote"></p>
+        <button class="btn pr wide full" id="vGo" type="button"><span data-i18n="vStart"></span><span class="arr">→</span></button>
+      </div>
+    </div>
+    <div class="card vtable">
+      <div class="vt-head"><h2 data-i18n-html="vTable"></h2><p data-i18n="vTableSub"></p></div>
+      <div class="vt-box">
+        <table class="vt">
+          <colgroup><col class="c-n"><col class="c-v1"><col class="c-ar"><col class="c-v2"><col><col></colgroup>
+          <thead id="vtHead"></thead>
+          <tbody id="vtBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТРЕНИРОВКА ГЛАГОЛОВ -->
+  <section id="vquiz" class="screen hidden">
+    <div class="top">
+      <span class="pill" id="vcnt"></span>
+      <span class="pill streak" id="vstk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 1.5s.9 3.2-1.3 6.1C10.4 10 8 10.8 8 14.5a4 4 0 0 0 8 0c0-1.6-.8-2.6-.8-2.6S18 13.4 18 16.5A6 6 0 0 1 6 16c0-5.7 5.6-7.6 7.5-14.5z"/></svg><span id="vstkN">0</span></span>
+    </div>
+    <div class="bar"><i id="vpb"></i></div>
+    <div class="repeat-badge hidden" id="vrpB" data-i18n="repeatMode"></div>
+    <div class="card qcard vq" id="vqc">
+      <div class="vq-dir" id="vdir"></div>
+      <div class="vq-word" id="vword"></div>
+      <div class="vq-tr" id="vtr"></div>
+      <div class="vq-ask" id="vask"></div>
+      <input type="text" id="vans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-labelledby="vask">
+      <div class="fb" id="vfb" aria-live="polite"></div>
+      <div class="nav"><button class="btn pr wide" id="vnext" type="button"></button></div>
+    </div>
+    <div class="endrow"><button class="btn ghost" id="vfin" type="button" data-i18n="vEarly"></button></div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТ ТРЕНИРОВКИ -->
+  <section id="vres" class="screen hidden">
+    <div class="card">
+      <div class="res-head">
+        <h2 data-i18n="vResT"></h2>
+        <div class="ring" id="vring"><div><span class="grade" id="vgr"></span><div class="score" id="vsc"></div><div class="pct" id="vpct"></div></div></div>
+        <div class="mu" id="vrl"></div>
+      </div>
+      <div class="kp">
+        <div class="c"><b id="vkc"></b><span data-i18n="kCorrect"></span></div>
+        <div class="w"><b id="vkw"></b><span data-i18n="kWrong"></span></div>
+        <div><b id="vku"></b><span data-i18n="kEmpty"></span></div>
+      </div>
+      <div class="fl" id="vfl"><button class="btn" type="button" data-f="all" data-i18n="fAll"></button><button class="btn" type="button" data-f="no" data-i18n="fNo"></button></div>
+      <div id="vrv"></div>
+      <div class="res-actions">
+        <button class="btn pr wide" id="vrep" type="button"></button>
+        <button class="btn wide" id="vagain" type="button" data-i18n="vAgain"></button>
+        <button class="btn ghost wide" id="vback" type="button" data-i18n="vToTable"></button>
       </div>
     </div>
   </section>
@@ -489,6 +748,84 @@ W.forEach(function(w,i){
   if(w.cat==="ord")w.hue=["indigo","sky","violet"][i%3];
 });
 
+/* ================= СЛОВАРЬ: Unit Test 9 (59 слов) — строго по учебнику =================
+   en, ru, uz — как в словаре учебника (колонка SAMPLE не используется).
+   В тесте видны оба перевода — русский и узбекский — одинаковым шрифтом.
+   Аудио: audio/u9/<slug>.mp3; au — общий файл с таблицей глаголов (то же слово тем же голосом). */
+var W9=[
+ {en:"A day off",ru:"выходной",uz:"dam olish kuni",ic:"couch",hue:"teal",acc:["a day off","day off"]},
+ {en:"Ago",ru:"тому назад",uz:"avval, oldin",ic:"clock-rotate-left",hue:"indigo"},
+ {en:"Atmosphere",ru:"атмосфера",uz:"muhit",ic:"wand-magic-sparkles",hue:"violet"},
+ {en:"Autumn",ru:"осень",uz:"kuz",ic:"leaf",hue:"amber"},
+ {en:"Bill",ru:"счёт",uz:"hisob",ic:"file-invoice-dollar",hue:"teal"},
+ {en:"Cloudy",ru:"облачный",uz:"bulutli",ic:"cloud",hue:"sky"},
+ {en:"Cold",ru:"холодный",uz:"sovuq",ic:"temperature-low",hue:"sky"},
+ {en:"Come",ru:"приходить",uz:"kelmoq",ic:"person-walking-arrow-right",hue:"indigo",au:"verbs/come"},
+ {en:"Comedian",ru:"комик",uz:"komik",ic:"face-grin-squint-tears",hue:"amber"},
+ {en:"Cost",ru:"цена",uz:"narx",ic:"tag",hue:"teal"},
+ {en:"Difficult",ru:"трудный",uz:"qiyin",ic:"puzzle-piece",hue:"violet"},
+ {en:"Ending",ru:"конец",uz:"oxiri / xotima",ic:"flag-checkered",hue:"indigo"},
+ {en:"Event",ru:"событие",uz:"voqea",ic:"calendar-day",hue:"rose"},
+ {en:"Excuse",ru:"оправдание",uz:"baxona",ic:"comment-dots",hue:"sky"},
+ {en:"Fall",ru:"падать",uz:"yiqilmoq",ic:"person-falling",hue:"rose",au:"verbs/fall"},
+ {en:"Fall in love",ru:"влюбляться",uz:"sevib qolmoq",ic:"heart",hue:"rose"},
+ {en:"Forget",ru:"забыть",uz:"unutmoq",ic:"circle-question",hue:"violet",au:"verbs/forget"},
+ {en:"Get",ru:"ехать на …",uz:"… orqali bormoq",ic:"bus",hue:"amber",au:"verbs/get"},
+ {en:"Get ill",ru:"заболеть",uz:"tobi qochmoq, kasal bo’lmoq",ic:"head-side-cough",hue:"teal"},
+ {en:"Happen",ru:"происходить",uz:"sodir bo’lmoq",ic:"circle-exclamation",hue:"amber"},
+ {en:"Have a good time",ru:"хорошо провести время",uz:"vaqtni yaxshi o’tkazmoq",ic:"champagne-glasses",hue:"violet"},
+ {en:"Headache",ru:"головная боль",uz:"bosh og’rig’i",ic:"face-dizzy",hue:"rose"},
+ {en:"Horror film",ru:"фильм ужасов",uz:"qo’rqinchli film",ic:"ghost",hue:"indigo"},
+ {en:"Hot",ru:"жаркий",uz:"issiq",ic:"temperature-high",hue:"rose"},
+ {en:"Huge",ru:"огромный",uz:"ulkan",ic:"mountain",hue:"teal"},
+ {en:"Illness",ru:"болезнь",uz:"kasallik",ic:"pills",hue:"rose"},
+ {en:"In fact",ru:"в самом деле",uz:"rosti, aslida",ic:"circle-info",hue:"sky"},
+ {en:"Keep (warm)",ru:"держать тепло",uz:"isinmoq",ic:"mitten",hue:"amber",acc:["keep warm","keep (warm)","keep"],say:"keep warm"},
+ {en:"Knife",ru:"нож",uz:"pichoq",ic:"utensils",hue:"sky"},
+ {en:"Lose",ru:"потерять",uz:"yo’qotmoq",ic:"magnifying-glass",hue:"indigo",au:"verbs/lose"},
+ {en:"Meat",ru:"мясо",uz:"go’sht",ic:"drumstick-bite",hue:"amber"},
+ {en:"Meet",ru:"встречать, познакомиться",uz:"tanishmoq, uchrashmoq",ic:"handshake",hue:"teal",au:"verbs/meet"},
+ {en:"Memory",ru:"память",uz:"xotira",ic:"brain",hue:"violet"},
+ {en:"Millionaire",ru:"миллионер",uz:"millioner",ic:"sack-dollar",hue:"amber"},
+ {en:"Miss (the train)",ru:"упустить (поезд)",uz:"o’tkazib yubormoq (poyezdni)",ic:"train",hue:"indigo",acc:["miss the train","miss (the train)","miss"],say:"miss the train"},
+ {en:"Mistake",ru:"ошибка",uz:"xato",ic:"circle-xmark",hue:"rose"},
+ {en:"Rainy",ru:"дождливый",uz:"yomg’irli",ic:"cloud-showers-heavy",hue:"sky"},
+ {en:"Realize",ru:"осознать",uz:"anglab yetmoq",ic:"lightbulb",hue:"amber",acc:["realize","realise"]},
+ {en:"Receipt",ru:"квитанция, чек",uz:"chek, kvitansiya",ic:"receipt",hue:"teal"},
+ {en:"Retirement",ru:"отставка",uz:"nafaqa",ic:"person-cane",hue:"violet"},
+ {en:"See",ru:"видеть",uz:"ko’rmoq",ic:"eye",hue:"sky",au:"verbs/see"},
+ {en:"Sell",ru:"продавать",uz:"sotmoq",ic:"cash-register",hue:"teal",au:"verbs/sell"},
+ {en:"Service",ru:"услуга",uz:"xizmat",ic:"bell-concierge",hue:"amber"},
+ {en:"Sleep",ru:"спать",uz:"uxlamoq",ic:"bed",hue:"indigo",au:"verbs/sleep"},
+ {en:"Snowy",ru:"снежный",uz:"qorli",ic:"snowflake",hue:"sky"},
+ {en:"Spring",ru:"весна",uz:"bahor",ic:"spa",hue:"teal"},
+ {en:"Stormy",ru:"бурный, штормовой",uz:"dovulli, bo’ronli",ic:"cloud-bolt",hue:"indigo"},
+ {en:"Story",ru:"рассказ",uz:"hikoya",ic:"book-open",hue:"violet"},
+ {en:"Subtropical",ru:"субтропический",uz:"subtropik",ic:"earth-asia",hue:"teal"},
+ {en:"Summer",ru:"лето",uz:"yoz",ic:"umbrella-beach",hue:"amber"},
+ {en:"Sunny",ru:"солнечный",uz:"quyoshli",ic:"sun",hue:"amber"},
+ {en:"Temperature",ru:"температура",uz:"harorat",ic:"temperature-half",hue:"rose"},
+ {en:"Terrible",ru:"ужасный",uz:"ayanchli, qo’rqinchli",ic:"thumbs-down",hue:"rose"},
+ {en:"Throw away",ru:"кидать, бросать",uz:"uloqtirmoq",ic:"trash-can",hue:"teal"},
+ {en:"Tip",ru:"чаевые",uz:"choychaqa",ic:"coins",hue:"amber"},
+ {en:"Waitress",ru:"официантка",uz:"ofitsiant ayol",ic:"person-dress",hue:"violet"},
+ {en:"Warm",ru:"тёплый",uz:"iliq",ic:"mug-hot",hue:"amber"},
+ {en:"Weather",ru:"погода",uz:"ob-havo",ic:"cloud-sun",hue:"sky"},
+ {en:"Winter",ru:"зима",uz:"qish",ic:"snowman",hue:"sky"}
+];
+W9.forEach(function(w,i){
+  w.id=W.length+i;w.cat="main";w.acc=w.acc||[w.en];w.say=w.say||w.en;
+  w.slug=w.au||"u9/"+w.en.toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-+|-+$/g,"");
+});
+var ALLW=W.concat(W9); // общий список: по id звучит нужное слово из любого юнита
+
+/* Юниты: у каждого свой стартовый экран, имя, список слов; экран теста и результата общие */
+var UNITS={
+  u8:{key:"u8",hash:"#unit8",start:"start",nm:"nm",list:W,dual:false,title:"Unit Test 8"},
+  u9:{key:"u9",hash:"#unit9",start:"start9",nm:"nm9",list:W9,dual:true,title:"Unit Test 9"}
+};
+var CU=UNITS.u8;
+
 /* ================= ИНТЕРФЕЙС: Русский / O’zbekcha ================= */
 var I18N={
  ru:{sub:"Подготовка к тесту по словам",words:"слов",time:"время",pts:"балл за слово",
@@ -509,7 +846,20 @@ var I18N={
   g:["Отлично","Хорошо","Неплохо","Есть над чем поработать","Начни с повторения"],
   cat_ord:"порядковое числительное",cat_month:"месяц",h_pl:"мн. число",h_adj:"прилагательное",
   listen:"Слушать",theme:"Сменить тему",
-  vbSub:"Нажми на английское слово — услышишь, как оно звучит.",vbLegend:"Слово · [чтение] · перевод"},
+  hTitle:"Выбери <b>раздел</b>",hSub:"Слова из учебника: перевод, произношение и мгновенная проверка ответов.",
+  f8:"Перевод с русского или узбекского на английский.",f9:"Погода, времена года, кафе и истории.",fv:"Таблица форм и тренировка Past Simple.",
+  nWords:"{n} слов",nVerbs:"{n} глаголов",open:"Открыть",bestS:"Лучший результат",back:"Все разделы",
+  r1b:"Видишь картинку и перевод на <b>русском и узбекском</b>, а пишешь слово <b>по-английски</b> без ошибок.",
+  vSub:"35 неправильных глаголов из учебника: Infinitive (V1) и Past Simple (V2). Нажми на глагол — услышишь, как он звучит.",
+  vTrain:"Тренировка",vTrainSub:"Видишь одну форму глагола — пишешь другую. Ответ проверяется сразу.",
+  vMode:"Режим",vMix:"Вперемешку",vCount:"Сколько глаголов",vAll:"Все 35",
+  vM12:"Видишь Infinitive (V1) — пишешь Past Simple (V2).",vM21:"Видишь Past Simple (V2) — пишешь Infinitive (V1).",vMmix:"Задания V1 → V2 и V2 → V1 вперемешку.",
+  vNote:"Если у глагола две формы (<b>was / were</b>, <b>learnt / learned</b>), подойдёт любая из них.",
+  vStart:"Начать тренировку",vTable:"Таблица <b>глаголов</b>",vTableSub:"Нажми на форму — услышишь произношение.",
+  ln_ru:"Русский",ln_uz:"Узбекский",
+  vAsk2:"Напиши <span class=\"to\">Past Simple (V2)</span>",vAsk1:"Напиши <span class=\"to\">Infinitive (V1)</span>",vPh2:"Past Simple…",vPh1:"Infinitive…",
+  vResT:"Результат тренировки",vAgain:"Тренироваться снова",vToTable:"К таблице глаголов",vEarly:"Завершить тренировку",
+  vmTitle:"Завершить тренировку?",vmLeft:"Глаголов впереди: {n}. Они будут засчитаны как пустые.",vmNone:"Все глаголы пройдены."},
  uz:{sub:"So’zlar bo’yicha testga tayyorgarlik",words:"so’z",time:"vaqt",pts:"har so’z uchun ball",
   r1:"Rasm va so’z tarjimasini ko’rasiz, so’zni esa <b>inglizcha</b> xatosiz yozasiz.",
   r2:"So’zlar birma-bir beriladi, orqaga qaytib bo’lmaydi.",
@@ -528,13 +878,29 @@ var I18N={
   g:["A’lo","Yaxshi","Yomon emas","Mashq qilish kerak","Takrorlashdan boshlang"],
   cat_ord:"tartib son",cat_month:"oy",h_pl:"ko’plik",h_adj:"sifat",
   listen:"Tinglash",theme:"Mavzuni almashtirish",
-  vbSub:"Inglizcha so’zni bosing — qanday talaffuz qilinishini eshitasiz.",vbLegend:"So’z · [o’qilishi] · tarjimasi"}
+  hTitle:"Bo’limni <b>tanlang</b>",hSub:"Darslikdagi so’zlar: tarjima, talaffuz va javoblarni tezkor tekshirish.",
+  f8:"Rus yoki o’zbek tilidan ingliz tiliga tarjima.",f9:"Ob-havo, fasllar, kafe va hikoyalar.",fv:"Shakllar jadvali va Past Simple mashqi.",
+  nWords:"{n} ta so’z",nVerbs:"{n} ta fe’l",open:"Ochish",bestS:"Eng yaxshi natija",back:"Barcha bo’limlar",
+  r1b:"Rasm hamda <b>rus va o’zbekcha</b> tarjimani ko’rasiz, so’zni esa <b>inglizcha</b> xatosiz yozasiz.",
+  vSub:"Darslikdagi 35 ta noto’g’ri fe’l: Infinitive (V1) va Past Simple (V2). Fe’lni bosing — qanday talaffuz qilinishini eshitasiz.",
+  vTrain:"Mashq",vTrainSub:"Fe’lning bitta shaklini ko’rasiz — ikkinchisini yozasiz. Javob darhol tekshiriladi.",
+  vMode:"Rejim",vMix:"Aralash",vCount:"Nechta fe’l",vAll:"Hammasi (35)",
+  vM12:"Infinitive (V1) shaklini ko’rasiz — Past Simple (V2) shaklini yozasiz.",vM21:"Past Simple (V2) shaklini ko’rasiz — Infinitive (V1) shaklini yozasiz.",vMmix:"V1 → V2 va V2 → V1 topshiriqlari aralash beriladi.",
+  vNote:"Agar fe’lning ikki shakli bo’lsa (<b>was / were</b>, <b>learnt / learned</b>), istalgan birini yozish mumkin.",
+  vStart:"Mashqni boshlash",vTable:"Fe’llar <b>jadvali</b>",vTableSub:"Shaklni bosing — talaffuzini eshitasiz.",
+  ln_ru:"Ruscha",ln_uz:"O’zbekcha",
+  vAsk2:"<span class=\"to\">Past Simple (V2)</span> shaklini yozing",vAsk1:"<span class=\"to\">Infinitive (V1)</span> shaklini yozing",vPh2:"Past Simple…",vPh1:"Infinitive…",
+  vResT:"Mashq natijasi",vAgain:"Yana mashq qilish",vToTable:"Fe’llar jadvaliga",vEarly:"Mashqni yakunlash",
+  vmTitle:"Mashqni yakunlaysizmi?",vmLeft:"Oldinda {n} ta fe’l bor. Ular javobsiz deb hisoblanadi.",vmNone:"Barcha fe’llar o’tildi."}
 };
 var L="ru";
 try{var sl=localStorage.getItem("lang");if(sl==="ru"||sl==="uz")L=sl}catch(e){}
 function t(k,v){var s=I18N[L][k];if(v)for(var x in v)s=s.replace("{"+x+"}",v[x]);return s}
 function tr(w){return w[L]}
 function hint(w){if(w.cat!=="main")return t("cat_"+w.cat);return w.h?t("h_"+w.h):""}
+// Unit 9 и глаголы: оба перевода одинаковым шрифтом, выбранный язык — первым
+var OTHER={ru:"uz",uz:"ru"};
+function dualHTML(o){return [L,OTHER[L]].map(function(l){return '<span class="tl" lang="'+l+'"><span class="lg" aria-hidden="true">'+l.toUpperCase()+'</span><span class="tx">'+esc(o[l])+'</span></span>'}).join("")}
 function applyLang(){
   root.lang=L;
   [].forEach.call(document.querySelectorAll("[data-i18n]"),function(e){e.textContent=t(e.dataset.i18n)});
@@ -546,6 +912,7 @@ function applyLang(){
   // открытый экран перерисовываем на новом языке
   if(S.ws&&!$("quiz").classList.contains("hidden"))drawText();
   if(S.done&&!$("res").classList.contains("hidden"))renderResults(S.filter||"all");
+  langParts();
 }
 $("lang").onclick=function(e){var b=e.target.closest("[data-l]");if(!b||b.tagName!=="BUTTON"||b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem("lang",L)}catch(x){}applyLang()};
 
@@ -634,11 +1001,19 @@ function speakBtn(w,small){return '<button type="button" class="speak'+(small?" 
 document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(!b)return;e.preventDefault();
   // нажали «Слушать» сразу после верного ответа — не перелистываем, пока ученик не нажмёт «Далее»
   if(S.ws&&!S.done&&S.busy&&S.ws[S.i].st==="ok"){clearTimeout(S.tm);S.busy=false;S.wait=true;$("next").innerHTML=esc(S.i<S.ws.length-1?t("next"):t("finish"))+'<span class="arr">→</span>'}
-  Audio1.play(W[+b.dataset.say],b)});
+  Audio1.play(ALLW[+b.dataset.say],b)});
 
 /* ================= УТИЛИТЫ ================= */
 var S={};
-function show(id){["start","quiz","res"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)});window.scrollTo(0,0)}
+var SCREENS=["home","start","start9","quiz","res","verbs","vquiz","vres"];
+function show(id){
+  SCREENS.forEach(function(x){var el=$(x);el.classList.toggle("hidden",x!==id);el.classList.remove("enter")});
+  // плавное появление экрана (карточка вопроса анимируется сама)
+  if(id!=="quiz"&&id!=="vquiz"){var el=$(id);void el.offsetWidth;el.classList.add("enter")}
+  document.body.setAttribute("data-screen",id);
+  document.title=id==="home"?"Word Test — Unit 8 · Unit 9 · Irregular Verbs":/^v/.test(id)?"Irregular Verbs — Word Test":(id==="start9"||(id!=="start"&&CU===UNITS.u9)?"Unit Test 9":"Unit Test 8")+" — Word Test";
+  window.scrollTo(0,0);
+}
 function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
@@ -646,6 +1021,10 @@ function norm(s){return String(s).trim().replace(/[‐-―−]/g,"-").replace(/[
 function isRight(w,a){var n=norm(a);return !!n&&w.acc.some(function(x){return norm(x)===n})}
 function timeFor(n){return Math.max(60,Math.round(n*17.6/60)*60)} // ≈17,6 с на слово
 $("cWords").textContent=W.length;$("cTime").textContent=fmt(timeFor(W.length));
+$("cWords9").textContent=W9.length;$("cTime9").textContent=fmt(timeFor(W9.length));
+/* Лучший результат каждого раздела — только на этом устройстве */
+function getBest(k){try{var s=localStorage.getItem("best:"+k);return s===null||isNaN(+s)?null:+s}catch(e){return null}}
+function saveBest(k,p){try{var b=getBest(k);if(b===null||p>b)localStorage.setItem("best:"+k,p)}catch(e){}}
 
 /* Вибрация при ошибке: Android — Vibration API, iPhone (iOS 18+) — системный переключатель */
 var canVibrate=typeof navigator.vibrate==="function";
@@ -657,7 +1036,7 @@ function begin(list,repeat){
   clearInterval(S.id);Audio1.stop();
   var ws=shuffle(list).map(function(w){return{w:w,a:"",st:""}});
   S={i:0,T:timeFor(ws.length),done:false,busy:false,wait:false,streak:0,best:0,repeat:!!repeat,
-     name:($("nm").value||"").trim(),ws:ws,filter:"all"};
+     name:($(CU.nm).value||"").trim(),ws:ws,filter:"all"};
   S.left=S.T;
   $("rpB").classList.toggle("hidden",!S.repeat);
   show("quiz");draw();tick();
@@ -671,7 +1050,8 @@ function setStreak(){
 function drawText(){
   var it=S.ws[S.i],w=it.w,n=S.ws.length;
   $("cnt").textContent=(S.i+1)+" / "+n;
-  $("tr").textContent=tr(w);$("hn").textContent=hint(w);
+  if(CU.dual){$("tr").className="tr dual";$("tr").innerHTML=dualHTML(w)}else{$("tr").className="tr";$("tr").textContent=tr(w)}
+  $("hn").textContent=hint(w);
   $("pic").firstChild&&$("pic").firstChild.setAttribute("aria-label",tr(w));
   $("next").innerHTML=esc(S.wait||S.i<n-1?t("next"):t("finish"))+'<span class="arr">→</span>';
   if(S.wait||it.st==="ok")feedback(it);
@@ -718,7 +1098,7 @@ function submit(){
     S.wait=true;S.busy=false;drawText();
   }
 }
-function ask(){var u=S.ws.filter(function(x){return !x.st}).length;$("mt").textContent=u?t("mLeft",{n:u}):t("mNone");$("md").classList.remove("hidden")}
+function ask(){MDV=false;$("mdT").textContent=t("mTitle");var u=S.ws.filter(function(x){return !x.st}).length;$("mt").textContent=u?t("mLeft",{n:u}):t("mNone");$("md").classList.remove("hidden")}
 function finish(auto){
   if(S.done)return;S.done=true;S.auto=auto;clearInterval(S.id);clearTimeout(S.tm);Audio1.stop();$("md").classList.add("hidden");
   S.ws.forEach(function(x){if(!x.st)x.st="un"});
@@ -727,6 +1107,7 @@ function finish(auto){
   S.c=c;S.w=w;S.u=u;
   S.filter=w+u?"no":"all";renderResults(S.filter);show("res");
   var pct=Math.round(c/S.ws.length*100),ring=$("ring"),t0=null;
+  if(!S.repeat)saveBest(CU.key,pct);
   (function anim(tm){if(!t0)t0=tm;var k=Math.min(1,(tm-t0)/900);ring.style.setProperty("--p",pct*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(anim)})(performance.now());
   if(pct>=50)setTimeout(function(){for(var i=0;i<3;i++)setTimeout(function(){confetti(innerWidth*(.2+Math.random()*.6),innerHeight*.3,80)},i*250)},300);
 }
@@ -741,7 +1122,7 @@ function renderResults(f){
   var h="";
   S.ws.forEach(function(x,i){
     if(f==="no"&&x.st==="ok")return;var w=x.w,hi=hint(w);
-    h+='<div class="rv '+(x.st==="ok"?"ok":"no")+'">'+art(w,"sm")+'<div class="w1"><b>'+(i+1)+'. '+esc(tr(w))+'</b>'+(hi?'<small>'+esc(hi)+'</small>':'')+'</div><div class="w2">'
+    h+='<div class="rv '+(x.st==="ok"?"ok":"no")+'">'+art(w,"sm")+'<div class="w1"><b>'+(i+1)+'. '+esc(tr(w))+'</b>'+(CU.dual?'<b lang="'+OTHER[L]+'">'+esc(w[OTHER[L]])+'</b>':'')+(hi?'<small>'+esc(hi)+'</small>':'')+'</div><div class="w2">'
      +(x.st==="ok"?'':(x.a?'<span class="r">'+esc(x.a)+'</span>':'<span class="mu">'+esc(t("noAns"))+'</span>'))
      +'<span class="g">'+esc(w.en)+speakBtn(w,true)+'</span></div></div>';
   });
@@ -753,20 +1134,21 @@ function renderResults(f){
 var cv=$("fx"),cx=cv.getContext("2d"),parts=[],running=false,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fit(){var d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
 addEventListener("resize",fit);fit();
+cv.style.display="none"; /* idle canvas stays out of the compositor; shown only while confetti flies */
 function cssv(n){return getComputedStyle(root).getPropertyValue(n).trim()}
 function confetti(x,y,n,cols){
   if(reduce)return;
   cols=cols||["#3b82f6","#6366f1","#a5b4fc","#38bdf8",cssv("--ok"),"#ffffff"];
   for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=3+Math.random()*7;
     parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:5+Math.random()*5,h:3+Math.random()*4,c:cols[i%cols.length],life:70+Math.random()*30})}
-  if(!running){running=true;requestAnimationFrame(loop)}
+  if(!running){running=true;cv.style.display="";requestAnimationFrame(loop)}
 }
 function loop(){
   cx.clearRect(0,0,innerWidth,innerHeight);
   for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.vy+=.25;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
     if(p.life<=0||p.y>innerHeight+20){parts.splice(i,1);continue}
     cx.save();cx.globalAlpha=Math.min(1,p.life/30);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
-  if(parts.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,innerWidth,innerHeight)}
+  if(parts.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,innerWidth,innerHeight);cv.style.display="none"}
 }
 function burst(ok){
   var r=$("pic").getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
@@ -774,60 +1156,275 @@ function burst(ok){
 }
 
 /* ================= СОБЫТИЯ ================= */
-$("go").onclick=function(){begin(W,false)};
-$("nm").addEventListener("keydown",function(e){if(e.key==="Enter")begin(W,false)});
-$("again").onclick=function(){Audio1.stop();show("start")};
+$("go").onclick=function(){CU=UNITS.u8;begin(W,false)};
+$("nm").addEventListener("keydown",function(e){if(e.key==="Enter"){CU=UNITS.u8;begin(W,false)}});
+$("go9").onclick=function(){CU=UNITS.u9;begin(W9,false)};
+$("nm9").addEventListener("keydown",function(e){if(e.key==="Enter"){CU=UNITS.u9;begin(W9,false)}});
+$("again").onclick=function(){Audio1.stop();show(CU.start)};
 $("rep").onclick=function(){var list=S.ws.filter(function(x){return x.st!=="ok"}).map(function(x){return x.w});if(list.length)begin(list,true)};
 $("next").onclick=submit;
 $("next").addEventListener("mousedown",function(e){e.preventDefault()});
 $("ans").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();submit()}});
 $("fin").onclick=ask;
-$("mc").onclick=function(){$("md").classList.add("hidden");$("ans").focus()};
-$("mo").onclick=function(){finish(false)};
+$("mc").onclick=function(){$("md").classList.add("hidden");$(MDV?"vans":"ans").focus()};
+$("mo").onclick=function(){if(MDV)vFinish();else finish(false)};
 $("fl").onclick=function(e){var b=e.target.closest("[data-f]");if(b)renderResults(b.dataset.f)};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("md").classList.contains("hidden"))$("mc").onclick()});
 
-/* ================= IRREGULAR VERBS =================
-   15 глаголов: Present и Past Simple рядом, у каждой формы — чтение и перевод.
-   Нажатие на английское слово — запись тем же голосом Kokoro (audio/verbs/<slug>.mp3)
-   через общий плеер Audio1: звуки не накладываются, работает на iPhone. */
-var VERBS=[ // [английский, чтение RU, перевод RU, чтение UZ, перевод UZ] — Present, затем Past Simple
- [["Be","би","Быть","bi","Bo’lmoq"],["Was / Were","уоз / уё","Был / Были","uoz / uyo","Edi / Edilar"]],
- [["Can","кэн","Мочь","ken","Qila olmoq"],["Could","куд","Мог","kud","Qila olardi"]],
- [["Come","кам","Приходить","kam","Kelmoq"],["Came","кейм","Пришёл","keym","Keldi"]],
- [["Fall","фол","Падать","fol","Yiqilmoq"],["Fell","фел","Упал","fel","Yiqildi"]],
- [["Get","гет","Получать","get","Olmoq"],["Got","гот","Получил","got","Oldi"]],
- [["Go","гоу","Идти / ехать","gou","Bormoq"],["Went","уэнт","Пошёл / поехал","uent","Bordi"]],
- [["Have","хэв","Иметь","hev","Ega bo’lmoq"],["Had","хэд","Имел","hed","Ega edi"]],
- [["Know","ноу","Знать","nou","Bilmoq"],["Knew","нью","Знал","nyu","Bilardi"]],
- [["Leave","лив","Уходить","liv","Ketmoq"],["Left","лефт","Ушёл","left","Ketdi"]],
- [["Lose","луз","Терять","luz","Yo’qotmoq"],["Lost","лост","Потерял","lost","Yo’qotdi"]],
- [["Meet","мит","Встречать","mit","Uchrashmoq"],["Met","мет","Встретил","met","Uchrashdi"]],
- [["Say","сэй","Говорить","sey","Aytmoq"],["Said","сэд","Сказал","sed","Aytdi"]],
- [["See","си","Видеть","si","Ko’rmoq"],["Saw","со","Увидел","so","Ko’rdi"]],
- [["Sell","сэл","Продавать","sel","Sotmoq"],["Sold","соулд","Продал","sould","Sotdi"]],
- [["Write","райт","Писать","rayt","Yozmoq"],["Wrote","роут","Написал","rout","Yozdi"]]
-];
-var VB_AUDIO={},
-    VB_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-// чтение и перевод есть на обоих языках; видна та строка, чей язык выбран (html[lang] ставит applyLang)
-function vbMeta(lang,rd,tr){return '<div class="vb-m" lang="'+lang+'"><span class="vb-rd">['+esc(rd)+']</span> <span class="vb-tr">'+esc(tr)+'</span></div>'}
-function vbCell(f){
-  var s=f[0].toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-+|-+$/g,"");
-  VB_AUDIO[s]={slug:"verbs/"+s,say:f[0].toLowerCase().replace(/\s*\/\s*/g,", ")};
-  return '<td><button type="button" class="vb-w" data-verb="'+s+'"><span lang="en">'+esc(f[0])+'</span>'+SPK+'</button>'
-    +vbMeta("ru",f[1],f[2])+vbMeta("uz",f[3],f[4])+'</td>';
-}
-$("vbBody").innerHTML=VERBS.map(function(v,i){
-  return '<tr><td class="n"><span>'+(i+1)+'</span></td>'+vbCell(v[0])+'<td class="ar">'+VB_ARROW+'</td>'+vbCell(v[1])+'</tr>';
-}).join("");
-$("verbs").addEventListener("click",function(e){var b=e.target.closest("[data-verb]");if(!b)return;e.preventDefault();Audio1.play(VB_AUDIO[b.dataset.verb],b)});
+/* ================= IRREGULAR VERBS: 35 глаголов из таблицы учебника =================
+   Две формы, как в учебнике: Infinitive (V1) и Past Simple (V2); третьей формы нет.
+   ru / uz — переводы из таблицы учебника. Аудио: audio/verbs/<slug>.mp3 (голос Kokoro),
+   играет общий плеер Audio1 — звуки не накладываются, работает на iPhone. */
+var VB=[ // [Infinitive (V1), Past Simple (V2), русский, o’zbekcha]
+ ["be","was/were","быть, являться","bo’lmoq, bor bo’lmoq"],
+ ["break","broke","ломать, разбивать","sindirmoq"],
+ ["buy","bought","покупать","sotib olmoq"],
+ ["can","could","мочь, уметь","qodir bo’lmoq"],
+ ["come","came","приходить, приезжать","kelmoq"],
+ ["do","did","делать","bajarmoq"],
+ ["drink","drank","пить","ichmoq"],
+ ["drive","drove","водить (машину)","haydamoq"],
+ ["eat","ate","есть, кушать","yemoq"],
+ ["fall","fell","падать","qulamoq"],
+ ["forget","forgot","забывать","unutmoq"],
+ ["get","got","получать, добираться","olmoq, yetib kelmoq"],
+ ["give","gave","давать","bermoq"],
+ ["go","went","идти, ехать","bormoq, yurmoq"],
+ ["have","had","иметь","egalik qilmoq"],
+ ["know","knew","знать","bilmoq"],
+ ["learn","learnt/learned","учить","o’rganmoq"],
+ ["leave","left","уходить, покидать, оставлять","jo’nab ketmoq, unutib qoldirmoq"],
+ ["lose","lost","терять, проигрывать","yo’qotmoq, yutqazmoq"],
+ ["meet","met","встречать","uchrashmoq"],
+ ["read","read (/red/)","читать","o’qimoq"],
+ ["ride","rode","ездить верхом","minmoq"],
+ ["run","ran","бегать","yugurmoq"],
+ ["say","said","сказать, говорить","aytmoq"],
+ ["see","saw","видеть","ko’rmoq"],
+ ["sell","sold","продавать","sotmoq"],
+ ["sit","sat","сидеть","o’tirmoq"],
+ ["sleep","slept","спать","uxlamoq"],
+ ["speak","spoke","говорить","gapirmoq"],
+ ["take","took","брать, забирать","olmoq, olib ketmoq"],
+ ["teach","taught","преподавать, учить","o’qitmoq"],
+ ["tell","told","рассказывать","aytib bermoq"],
+ ["think","thought","думать","o’ylamoq"],
+ ["wear","wore","носить (одежду)","kiymoq"],
+ ["write","wrote","писать","yozmoq"]
+].map(function(r,i){
+  var m=/^(.*?)\s*\((.*)\)$/.exec(r[1]),v2=m?m[1]:r[1],f2=v2.split("/").map(function(s){return s.trim()});
+  // read (/red/): пишется как read, звучит /red/ — пометка показывается рядом, как в учебнике
+  return {i:i,v1:r[0],show2:f2.join(" / "),note:m?m[2]:"",f1:[r[0]],f2:f2,ru:r[2],uz:r[3],
+          a1:"verbs/"+r[0],a2:"verbs/"+(m?r[0]+"-past":f2.join("-"))};
+});
+var VAUD={};
+VB.forEach(function(v){VAUD[v.a1]={slug:v.a1,say:v.v1};VAUD[v.a2]={slug:v.a2,say:v.f2.join(", ")}});
+var VB_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function vBtn(slug,label){return '<button type="button" class="vb-w'+(label.indexOf("/")>0?" multi":"")+'" data-vsay="'+slug+'" aria-label="'+esc(t("listen"))+': '+esc(label)+'"><span lang="en">'+esc(label)+'</span>'+SPK+'</button>'}
+function vSpk(slug,label,small){return '<button type="button" class="speak'+(small?" icon-only":"")+'" data-vsay="'+slug+'" aria-label="'+esc(t("listen"))+': '+esc(label)+'">'+SPK+'<span class="lbl">'+esc(t("listen"))+'</span></button>'}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-vsay]");if(!b)return;e.preventDefault();
+  // «Слушать» сразу после верного ответа — ждём «Далее», как в тесте слов
+  if(V.ws&&!V.done&&V.busy&&V.ws[V.i].st==="ok"){clearTimeout(V.tm);V.busy=false;V.wait=true;vNextLabel()}
+  Audio1.play(VAUD[b.dataset.vsay],b)});
 
-/* Главный экран: три мини-иллюстрации */
+/* Таблица: № · Infinitive → Past Simple · русский · узбекский (на телефоне переводы — строкой ниже) */
+function vTable(){
+  var o=OTHER[L];
+  $("vtHead").innerHTML='<tr><th class="n" scope="col">№</th><th scope="col">Infinitive<span class="vtag">V1</span></th><th class="ar" aria-hidden="true"></th><th scope="col">Past Simple<span class="vtag">V2</span></th><th class="t" scope="col">'+esc(t("ln_"+L))+'</th><th class="t" scope="col">'+esc(t("ln_"+o))+'</th></tr>';
+  $("vtBody").innerHTML=VB.map(function(v){
+    return '<tr><td class="n"><span>'+(v.i+1)+'</span></td><td>'+vBtn(v.a1,v.v1)+'</td><td class="ar">'+VB_ARROW+'</td>'
+      +'<td>'+vBtn(v.a2,v.show2)+(v.note?'<span class="note">'+esc(v.note)+'</span>':'')+'</td>'
+      +'<td class="t" data-l="'+L.toUpperCase()+'" lang="'+L+'">'+esc(v[L])+'</td><td class="t" data-l="'+o.toUpperCase()+'" lang="'+o+'">'+esc(v[o])+'</td></tr>';
+  }).join("");
+}
+
+/* ================= ТРЕНИРОВКА ГЛАГОЛОВ =================
+   V1 → V2, V2 → V1 или вперемешку; 10, 20 или все 35. Без таймера.
+   Проверка написания сразу: верно — похвала и следующий глагол, ошибка — правильная форма и «Далее». */
+var VSET={mode:"12",n:10},V={},MDV=false;
+try{var vs=JSON.parse(localStorage.getItem("vset")||"null");if(vs){if(/^(12|21|mix)$/.test(vs.mode))VSET.mode=vs.mode;if([10,20,35].indexOf(vs.n)>=0)VSET.n=vs.n}}catch(e){}
+function vSetUI(){
+  [].forEach.call($("vMode").children,function(b){var on=b.dataset.m===VSET.mode;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  [].forEach.call($("vCount").children,function(b){var on=+b.dataset.n===VSET.n;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  $("vMHint").textContent=t(VSET.mode==="12"?"vM12":VSET.mode==="21"?"vM21":"vMmix");
+}
+function vSave(){try{localStorage.setItem("vset",JSON.stringify(VSET))}catch(e){}}
+$("vMode").onclick=function(e){var b=e.target.closest("[data-m]");if(!b)return;VSET.mode=b.dataset.m;vSave();vSetUI()};
+$("vCount").onclick=function(e){var b=e.target.closest("[data-n]");if(!b)return;VSET.n=+b.dataset.n;vSave();vSetUI()};
+function vNew(){
+  var list=shuffle(VB).slice(0,VSET.n),dirs=list.map(function(v,i){return VSET.mode==="mix"?(i%2?"21":"12"):VSET.mode});
+  vBegin(list.map(function(v,i){return {v:v,dir:dirs[i]}}),false);
+}
+function vBegin(items,repeat){
+  clearTimeout(V.tm);Audio1.stop();
+  V={i:0,ws:shuffle(items).map(function(x){return {v:x.v,dir:x.dir,a:"",st:""}}),done:false,busy:false,wait:false,streak:0,best:0,repeat:!!repeat,filter:"all"};
+  $("vrpB").classList.toggle("hidden",!V.repeat);
+  vSetStreak();show("vquiz");vDraw();
+}
+function vSetStreak(){
+  $("vstkN").textContent=V.streak;var el=$("vstk");el.classList.toggle("on",V.streak>=2);
+  if(V.streak>=2){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+}
+function vNextLabel(){$("vnext").innerHTML=esc(V.wait||V.i<V.ws.length-1?t("next"):t("finish"))+'<span class="arr">→</span>'}
+function vDrawText(){
+  var it=V.ws[V.i],v=it.v,q12=it.dir==="12";
+  $("vcnt").textContent=(V.i+1)+" / "+V.ws.length;
+  $("vdir").innerHTML=q12?'Infinitive <b>V1</b>':'Past Simple <b>V2</b>';
+  $("vword").innerHTML='<b lang="en">'+esc(q12?v.v1:v.show2)+'</b>'+vSpk(q12?v.a1:v.a2,q12?v.v1:v.show2,true)+(!q12&&v.note?'<span class="vq-note">'+esc(v.note)+'</span>':'');
+  $("vtr").innerHTML=dualHTML(v);
+  $("vask").innerHTML=t(q12?"vAsk2":"vAsk1");
+  $("vans").placeholder=t(q12?"vPh2":"vPh1");
+  vNextLabel();
+  if(V.wait||it.st==="ok")vFeedback(it);
+}
+function vDraw(){
+  var it=V.ws[V.i],qc=$("vqc");
+  V.wait=false;Audio1.stop();
+  $("vans").value="";$("vans").className="";$("vans").readOnly=false;$("vfb").innerHTML="";$("vfb").className="fb";
+  vDrawText();
+  qc.classList.remove("in","fx-good","fx-bad");void qc.offsetWidth;qc.classList.add("in");
+  $("vpb").style.width=(V.i/V.ws.length*100)+"%";
+  Audio1.prefetch(VAUD[it.dir==="12"?it.v.a2:it.v.a1]);
+  $("vans").focus();
+}
+// написание: регистр и пробелы не важны; «to» перед Infinitive можно; если форм две — любая или обе (was/were)
+function vCheck(forms,a,inf){
+  var s=String(a).toLowerCase().replace(/[’‘`´]/g,"'").trim();if(inf)s=s.replace(/^to\s+/,"");
+  var parts=s.split(/\s*[\/,;]\s*|\s+/).filter(function(p){return p&&p!=="or"}),seen={};
+  return parts.length>0&&parts.every(function(p){if(seen[p]||forms.indexOf(p)<0)return false;seen[p]=1;return true});
+}
+function vAnswer(it){var q12=it.dir==="12",v=it.v;return {txt:q12?v.show2:v.v1,slug:q12?v.a2:v.a1}}
+function vFeedback(it){
+  var fb=$("vfb"),r=vAnswer(it);
+  if(it.st==="ok"){fb.className="fb good";fb.innerHTML=esc(V.praise)+' <span class="en">'+esc(r.txt)+'</span>'+vSpk(r.slug,r.txt);return}
+  fb.className="fb bad";
+  fb.innerHTML='<span class="fb-l">'+esc(t(it.a?"wrong":"empty"))+'</span> <span class="en">'+esc(r.txt)+'</span>'+vSpk(r.slug,r.txt);
+}
+function vNext(){if(V.done)return;V.busy=false;V.wait=false;if(V.i>=V.ws.length-1)vFinish();else{V.i++;vDraw()}}
+function vSubmit(){
+  if(V.done)return;
+  if(V.wait){vNext();return}
+  if(V.busy)return;
+  var it=V.ws[V.i],a=$("vans").value.trim().replace(/\s+/g," "),q12=it.dir==="12";
+  it.a=a;var ok=!!a&&vCheck(q12?it.v.f2:it.v.f1,a,!q12);
+  it.st=!a?"un":ok?"ok":"no";
+  V.busy=true;var qc=$("vqc");
+  if(ok){
+    V.streak++;V.best=Math.max(V.best,V.streak);vSetStreak();
+    var P=I18N[L].praise;V.praise=P[Math.floor(Math.random()*P.length)];
+    $("vans").className="good";qc.classList.add("fx-good");vFeedback(it);burstEl($("vword"),true,V.streak);
+    V.tm=setTimeout(function(){if(V.ws[V.i]===it)vNext()},1000);
+  }else{
+    V.streak=0;vSetStreak();
+    $("vans").className="";void $("vans").offsetWidth;$("vans").className="bad";$("vans").readOnly=true;qc.classList.add("fx-bad");
+    buzz();burstEl($("vword"),false);
+    V.wait=true;V.busy=false;vDrawText();
+  }
+}
+function burstEl(el,ok,streak){var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(ok)confetti(x,y,streak>=5?60:34);else confetti(x,y,12,[cssv("--no")])}
+function vAsk(){MDV=true;$("mdT").textContent=t("vmTitle");var u=V.ws.filter(function(x){return !x.st}).length;$("mt").textContent=u?t("vmLeft",{n:u}):t("vmNone");$("md").classList.remove("hidden")}
+function vFinish(){
+  if(V.done)return;V.done=true;clearTimeout(V.tm);Audio1.stop();$("md").classList.add("hidden");MDV=false;
+  V.ws.forEach(function(x){if(!x.st)x.st="un"});
+  var c=0,w=0,u=0;V.ws.forEach(function(x){if(x.st==="ok")c++;else if(x.st==="no")w++;else u++});
+  V.c=c;V.w=w;V.u=u;
+  var pct=Math.round(c/V.ws.length*100),ring=$("vring"),t0=null;
+  if(!V.repeat)saveBest("verbs",pct);
+  V.filter=w+u?"no":"all";vRender(V.filter);show("vres");
+  (function anim(tm){if(!t0)t0=tm;var k=Math.min(1,(tm-t0)/900);ring.style.setProperty("--p",pct*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(anim)})(performance.now());
+  if(pct>=50)setTimeout(function(){for(var i=0;i<3;i++)setTimeout(function(){confetti(innerWidth*(.2+Math.random()*.6),innerHeight*.3,80)},i*250)},300);
+}
+function vRender(f){
+  V.filter=f;var n=V.ws.length,pct=Math.round(V.c/n*100);
+  $("vsc").textContent=V.c+" / "+n;$("vpct").textContent=pct+"%";
+  $("vgr").textContent=I18N[L].g[pct>=90?0:pct>=75?1:pct>=50?2:pct>=25?3:4];
+  $("vrl").textContent=V.best>=3?t("best")+": "+V.best:"";
+  $("vkc").textContent=V.c;$("vkw").textContent=V.w;$("vku").textContent=V.u;
+  [].forEach.call($("vfl").children,function(b){b.classList.toggle("on",b.dataset.f===f)});
+  var h="";
+  V.ws.forEach(function(x,i){
+    if(f==="no"&&x.st==="ok")return;var v=x.v,r=vAnswer(x);
+    h+='<div class="rv '+(x.st==="ok"?"ok":"no")+'"><div class="w1"><b>'+(i+1)+'. '+esc(v.v1)+' → '+esc(v.show2)+'</b>'
+     +'<small class="vd">'+(x.dir==="12"?"V1 → V2":"V2 → V1")+'</small><small>'+esc(v[L])+' · '+esc(v[OTHER[L]])+'</small></div><div class="w2">'
+     +(x.st==="ok"?'':(x.a?'<span class="r">'+esc(x.a)+'</span>':'<span class="mu">'+esc(t("noAns"))+'</span>'))
+     +'<span class="g">'+esc(r.txt)+vSpk(r.slug,r.txt,true)+'</span></div></div>';
+  });
+  $("vrv").innerHTML=h||'<p class="mu" style="margin-top:12px;text-align:center">'+esc(t("noErr"))+'</p>';
+  var wrong=V.w+V.u;$("vrep").classList.toggle("hidden",!wrong);$("vrep").textContent=t("rep",{n:wrong});
+}
+$("vGo").onclick=vNew;
+$("vnext").onclick=vSubmit;
+$("vnext").addEventListener("mousedown",function(e){e.preventDefault()});
+$("vans").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();vSubmit()}});
+$("vfin").onclick=vAsk;
+$("vfl").onclick=function(e){var b=e.target.closest("[data-f]");if(b)vRender(b.dataset.f)};
+$("vrep").onclick=function(){var list=V.ws.filter(function(x){return x.st!=="ok"});if(list.length)vBegin(list,true)};
+$("vagain").onclick=vNew;
+$("vback").onclick=function(){Audio1.stop();show("verbs")};
+
+/* ================= ГЛАВНАЯ: папки разделов ================= */
+var TROPHY=ICONS.trophy;
+function chip(txt,cls){return '<span class="f-chip'+(cls?" "+cls:"")+'">'+txt+'</span>'}
+function bestChip(k){var b=getBest(k);if(b===null)return "";
+  return '<span class="f-chip best" title="'+esc(t("bestS"))+'" aria-label="'+esc(t("bestS"))+': '+b+'%"><svg viewBox="0 0 '+TROPHY[0]+' '+TROPHY[1]+'" aria-hidden="true"><path d="'+TROPHY[2]+'"/></svg>'+b+'%</span>'}
+function homeMeta(){
+  $("m8").innerHTML=chip(esc(t("nWords",{n:W.length})))+chip(fmt(timeFor(W.length)))+bestChip("u8");
+  $("m9").innerHTML=chip(esc(t("nWords",{n:W9.length})))+chip(fmt(timeFor(W9.length)))+bestChip("u9");
+  $("mv").innerHTML=chip(esc(t("nVerbs",{n:VB.length})))+chip("V1 · V2")+bestChip("verbs");
+}
+function langParts(){ // всё, что рисуется из JS, — на выбранном языке
+  homeMeta();vTable();vSetUI();
+  if(V.ws&&!V.done&&!$("vquiz").classList.contains("hidden"))vDrawText();
+  if(V.done&&!$("vres").classList.contains("hidden"))vRender(V.filter||"all");
+  if(!$("md").classList.contains("hidden"))$("mdT").textContent=t(MDV?"vmTitle":"mTitle");
+}
+
+/* ================= НАВИГАЦИЯ: #unit8, #unit9, #verbs; без адреса — главная =================
+   Кнопка «Назад» телефона/браузера работает как обычно. Во время теста или тренировки
+   уйти «назад» нельзя: появляется вопрос «Завершить?» (как у кнопки «Завершить досрочно»). */
+var ROUTES={"#unit8":"u8","#unit9":"u9","#verbs":"verbs"};
+function activeRun(){
+  if(S.ws&&!S.done&&!$("quiz").classList.contains("hidden"))return CU.hash;
+  if(V.ws&&!V.done&&!$("vquiz").classList.contains("hidden"))return "#verbs";
+  return "";
+}
+function route(){
+  curHref=location.href;
+  var h=(location.hash||"").toLowerCase(),r=ROUTES[h]||"home",run=activeRun();
+  if(run){if(h!==run){history.pushState(null,"",run);curHref=location.href;if(run==="#verbs")vAsk();else ask()}return}
+  Audio1.stop();$("md").classList.add("hidden");
+  if(r==="u8"){CU=UNITS.u8;show("start")}
+  else if(r==="u9"){CU=UNITS.u9;show("start9")}
+  else if(r==="verbs")show("verbs");
+  else{homeMeta();show("home")}
+}
+function go(hash){history.pushState({fromHome:1},"",hash);route()}
+function goHome(){
+  if(history.state&&history.state.fromHome)history.back(); // вернулись тем же путём — история не растёт
+  else{history.pushState(null,"",location.pathname+location.search);route()}
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-go],[data-home]");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  e.preventDefault();if(a.hasAttribute("data-home"))goHome();else go(a.getAttribute("href"));
+});
+var curHref=null;
+function onNav(){if(location.href!==curHref)route()}
+addEventListener("popstate",onNav);addEventListener("hashchange",onNav);
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+
+/* Иллюстрации: главная, старт Unit 8 и Unit 9, глаголы */
+function byEn(list,en){for(var i=0;i<list.length;i++)if(list[i].en===en)return list[i]}
 $("heroArt").innerHTML=art(W[24])+art(W[4])+art(W[26]);
+$("heroArt9").innerHTML=art(byEn(W9,"Summer"))+art(byEn(W9,"Weather"))+art(byEn(W9,"Winter"));
+$("f8Art").innerHTML=art({ic:"book-open-reader",hue:"indigo"});
+$("f9Art").innerHTML=art({ic:"cloud-sun",hue:"sky"});
+$("fvArt").innerHTML=art({ic:"spell-check",hue:"violet"});
+$("vArt").innerHTML=art({ic:"spell-check",hue:"violet"});
 applyLang();
-window.__wordTest={W:W,isRight:isRight,I18N:I18N,audio:Audio1,state:function(){return S}}; // для автотестов
+route();
+window.__wordTest={W:W,W9:W9,VB:VB,isRight:isRight,vCheck:vCheck,I18N:I18N,audio:Audio1,state:function(){return S},vstate:function(){return V}}; // для автотестов
 })();
 </script>
+<script src="js/bg3d.js"></script>
 </body>
 </html>
