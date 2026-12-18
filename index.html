@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=block&text=%EF%B4%BF%D8%B1%D9%8E%D8%A8%D9%90%D9%91%20%D8%B2%D9%90%D8%AF%D9%92%D9%86%D9%90%D9%8A%20%D8%B9%D9%90%D9%84%D9%92%D9%85%D9%8B%D8%A7%EF%B4%BE" rel="stylesheet">
 <script>
 /* Тема: по умолчанию тёмно-синяя. Выбор кнопкой держится до закрытия вкладки. */
 (function(){var t=null;try{t=sessionStorage.getItem("th")}catch(e){}
@@ -422,6 +423,24 @@ input[type=text]:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 4px va
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- Аят над разделами: «رَبِّ زِدْنِي عِلْمًا» (Та Ха, 114) — золото, лёгкий 3D-наклон за мышкой ---------- */
+.ayah{position:relative;margin:4px auto 0;text-align:center;isolation:isolate;perspective:1000px}
+.ayah::before{content:"";position:absolute;left:50%;top:42%;width:min(620px,96%);height:170px;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(251,191,36,.17),rgba(59,130,246,.07) 62%,transparent);filter:blur(4px)}
+.ayah-stage{display:inline-block;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.ayah-ar{margin:-.16em -.3em 0;padding:0 .3em .46em;white-space:nowrap;unicode-bidi:isolate;
+  font:400 clamp(2.6rem,7.4vw,4.4rem)/1.55 'Amiri Quran',serif;
+  background:linear-gradient(105deg,#a8741a 0%,#f3d27a 18%,#fff4cf 30%,#e0b04a 44%,#f7dc8c 60%,#b9862a 78%,#f3d27a 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(251,191,36,.3)) drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:ayShine 7s ease-in-out infinite}
+@keyframes ayShine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+:root[data-theme="light"] .ayah-ar{background-image:linear-gradient(105deg,#7a4b00,#c68b17 20%,#e9b949 32%,#a86f0c 46%,#d9a23a 62%,#7a4b00 80%,#c68b17);filter:drop-shadow(0 2px 3px rgba(122,75,0,.25))}
+.ayah figcaption{margin-top:2px}
+.ayah-tr{display:block;font-weight:700;font-size:1.06rem;line-height:1.35;color:var(--t)}
+.ayah-src{display:block;margin-top:6px;font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--m);opacity:.8}
+@media (max-width:719px){.ayah-tr{font-size:.98rem}}
+@media (prefers-reduced-motion:reduce){.ayah-ar,.ayah-stage{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -445,6 +464,10 @@ input[type=text]:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 4px va
 
   <!-- ГЛАВНАЯ: три раздела-папки -->
   <section id="home" class="screen wide hidden">
+    <figure class="ayah" id="ayah">
+      <div class="ayah-stage"><p class="ayah-ar" lang="ar" dir="rtl">﴿رَبِّ زِدْنِي عِلْمًا﴾</p></div>
+      <figcaption><span class="ayah-tr" data-i18n="ayTr"></span><small class="ayah-src" data-i18n="aySrc"></small></figcaption>
+    </figure>
     <div class="home-hero">
       <div class="eyebrow">English · Vocabulary</div>
       <h1 data-i18n-html="hTitle"></h1>
@@ -947,6 +970,7 @@ var I18N={
   g:["Отлично","Хорошо","Неплохо","Есть над чем поработать","Начни с повторения"],
   cat_ord:"порядковое числительное",cat_month:"месяц",h_pl:"мн. число",h_adj:"прилагательное",
   listen:"Слушать",theme:"Сменить тему",
+  ayTr:"Господи, прибавь мне знания.",aySrc:"Та Ха, 114",
   hTitle:"Выбери <b>раздел</b>",hSub:"Слова из учебника: перевод, произношение и мгновенная проверка ответов.",
   f8:"Перевод с русского или узбекского на английский.",f9:"Погода, времена года, кафе и истории.",f10:"Еда и напитки, кафе и планы на будущее.",fv:"Таблица форм и тренировка Past Simple.",
   nWords:"{n} слов",nVerbs:"{n} глаголов",open:"Открыть",bestS:"Лучший результат",back:"Все разделы",
@@ -979,6 +1003,7 @@ var I18N={
   g:["A’lo","Yaxshi","Yomon emas","Mashq qilish kerak","Takrorlashdan boshlang"],
   cat_ord:"tartib son",cat_month:"oy",h_pl:"ko’plik",h_adj:"sifat",
   listen:"Tinglash",theme:"Mavzuni almashtirish",
+  ayTr:"Robbim, ilmimni ziyoda qil!",aySrc:"Toha, 114",
   hTitle:"Bo’limni <b>tanlang</b>",hSub:"Darslikdagi so’zlar: tarjima, talaffuz va javoblarni tezkor tekshirish.",
   f8:"Rus yoki o’zbek tilidan ingliz tiliga tarjima.",f9:"Ob-havo, fasllar, kafe va hikoyalar.",f10:"Ovqat va ichimliklar, kafe va kelajak rejalari.",fv:"Shakllar jadvali va Past Simple mashqi.",
   nWords:"{n} ta so’z",nVerbs:"{n} ta fe’l",open:"Ochish",bestS:"Eng yaxshi natija",back:"Barcha bo’limlar",
@@ -1528,6 +1553,12 @@ $("f9Art").innerHTML=art({ic:"cloud-sun",hue:"sky"});
 $("f10Art").innerHTML=art({ic:"mug-saucer",hue:"teal"});
 $("fvArt").innerHTML=art({ic:"spell-check",hue:"violet"});
 $("vArt").innerHTML=art({ic:"spell-check",hue:"violet"});
+/* Аят: лёгкий 3D-наклон за мышкой — только на компьютере и если не включено «уменьшить движение» */
+(function(){var a=$("ayah");if(!a||!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var s=a.querySelector(".ayah-stage");
+  addEventListener("pointermove",function(e){if($("home").classList.contains("hidden"))return;var r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    var x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
+    s.style.setProperty("--ry",(x*18).toFixed(2)+"deg");s.style.setProperty("--rx",(-y*14).toFixed(2)+"deg")},{passive:true})})();
 applyLang();
 route();
 window.__wordTest={W:W,W9:W9,W10:W10,UNITS:UNITS,VB:VB,isRight:isRight,vCheck:vCheck,I18N:I18N,audio:Audio1,state:function(){return S},vstate:function(){return V}}; // для автотестов
